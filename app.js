@@ -1,0 +1,8 @@
+const select=document.querySelector("#firmware");const detected=document.querySelector("#detected");const note=document.querySelector("#device-note");const compat=document.querySelector("#compat");const launch=document.querySelector("#launch");
+const profiles={"13.52":"Current target profile. Check the upstream host notes and confirm exact support before launch.","13.50":"Check host release notes for exact firmware support.","13.02":"Check host release notes for exact firmware support.","12.02":"No bundled exploit route in this starter build. Verify current community research.","11.00":"Check host release notes for exact firmware support.","9.00":"Check host release notes for exact firmware support.","7.00":"Check host release notes for exact firmware support.","6.72":"Check host release notes for exact firmware support.","5.05":"Check host release notes for exact firmware support."};
+function update(){const v=select.value;compat.innerHTML="<strong>"+v+"</strong><span>"+profiles[v]+"</span>";}
+select.addEventListener("change",update);
+const ua=navigator.userAgent||"";const match=ua.match(/PlayStation 4[^0-9]*([0-9]+\.[0-9]+)/i)||ua.match(/(?:Firmware|FW)[ /]([0-9]+\.[0-9]+)/i);
+if(match){detected.textContent="Possible PS4 browser · "+match[1];note.textContent="Detection is unverified. Confirm the exact System Software version in Settings.";if(profiles[match[1]])select.value=match[1];}else{detected.textContent="Manual selection required";note.textContent="Open Settings → System → System Information on your PS4 to confirm the version.";}
+update();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
