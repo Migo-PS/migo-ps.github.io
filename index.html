@@ -1,62 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="MIGO PS4 Host — firmware compatibility dashboard and trusted host launcher.">
-  <title>MIGO PS4 HOST</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d1b"><meta name="description" content="MIGO PS4 Host — firmware compatibility guide and community host launcher.">
+  <title>MIGO PS4 HOST</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="./"><span class="mark">M</span><span>MIGO<span class="muted"> / PS4 HOST</span></span></a>
-      <span class="status"><i></i> COMMUNITY HOST DASHBOARD</span>
-    </header>
-    <main>
-      <section class="hero">
-        <p class="eyebrow">MIGO PROJECT / FIRMWARE GUIDE</p>
-        <h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1>
-        <p class="intro">Choose your exact system software version to check the published compatibility notes, then open the community host. MIGO keeps the guide and launcher in one place.</p>
-        <div class="device">
-          <span>FIRMWARE SELECTION</span>
-          <strong id="detected">Manual selection</strong>
-          <small id="device-note">Confirm your version in Settings → System → System Information.</small>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="section-head">
-          <div><p class="eyebrow">01 / COMPATIBILITY CHECK</p><h2>Select your firmware</h2></div>
-          <span class="chip">PS4 · SLIM · PRO</span>
-        </div>
-        <label class="select-label" for="firmware">SYSTEM SOFTWARE VERSION</label>
-        <select id="firmware">
-          <optgroup label="5.xx"><option value="5.05">5.05</option><option value="5.07">5.07</option></optgroup>
-          <optgroup label="7.xx – 8.xx"><option value="7.00">7.00</option><option value="8.52">8.52</option></optgroup>
-          <optgroup label="9.xx"><option value="9.00">9.00</option><option value="9.60">9.60</option></optgroup>
-          <optgroup label="10.xx – 11.xx"><option value="10.00">10.00</option><option value="11.00">11.00</option><option value="11.02">11.02</option></optgroup>
-          <optgroup label="11.50 – 12.02"><option value="11.50">11.50</option><option value="12.02">12.02</option></optgroup>
-          <optgroup label="12.50 – 13.52"><option value="12.50">12.50</option><option value="13.00">13.00</option><option value="13.02">13.02</option><option value="13.50">13.50</option><option value="13.52" selected>13.52</option></optgroup>
-          <optgroup label="14.xx"><option value="14.00">14.00</option><option value="14.01">14.01</option><option value="14.02">14.02</option><option value="14.03">14.03</option><option value="14.04">14.04</option></optgroup>
-        </select>
-        <div class="compat" id="compat" aria-live="polite">
-          <strong>13.52</strong><span>Listed in the upstream host compatibility table.</span>
-        </div>
-        <a class="primary" id="launch" href="https://patnawa.github.io/GoldhenPS4/g2all/" target="_blank" rel="noopener noreferrer">OPEN COMMUNITY HOST <span>↗</span></a>
-        <p class="fine">This button opens the upstream host; it does not run an exploit from MIGO. Compatibility is based on the upstream project's published README and has not been independently tested by MIGO. Read the host's on-screen instructions before proceeding.</p>
-      </section>
-
-      <section class="grid">
-        <article class="tile"><span class="num">02 / OFFLINE</span><h3>Dashboard cache</h3><p>The MIGO guide can be cached after its first visit. The upstream host installs and manages its own firmware-specific cache.</p></article>
-        <article class="tile"><span class="num">03 / SAFETY</span><h3>Keep your firmware</h3><p>Never update just to use a host. Check the exact version and the upstream release notes before launching anything.</p></article>
-      </section>
-      <footer><span>MIGO PS4 HOST</span><span>INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</span></footer>
-    </main>
-  </div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="./"><span class="mark">M</span><span>MIGO<span class="muted"> / PS4 HOST</span></span></a><span class="status"><i></i> COMMUNITY HOST DASHBOARD</span></header>
+<main>
+<section class="hero"><p class="eyebrow">MIGO PROJECT / FIRMWARE GUIDE</p><h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1>
+<p class="intro">Choose the exact system software version shown on your PS4. MIGO displays the community host's published compatibility notes and gives you a single place to open that host.</p>
+<div class="device"><span>YOUR SELECTED FIRMWARE</span><strong id="detected">Manual selection</strong><small id="device-note">Confirm your version in Settings → System → System Information.</small></div></section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">01 / COMPATIBILITY CHECK</p><h2>Select your firmware</h2></div><span class="chip">PS4 · SLIM · PRO</span></div>
+<label class="select-label" for="firmware">SYSTEM SOFTWARE VERSION</label>
+<select id="firmware">
+<optgroup label="5.xx"><option value="5.05">5.05</option><option value="5.07">5.07</option></optgroup>
+<optgroup label="7.xx – 8.xx"><option value="7.00">7.00</option><option value="8.52">8.52</option></optgroup>
+<optgroup label="9.xx"><option value="9.00">9.00</option><option value="9.60">9.60</option></optgroup>
+<optgroup label="10.xx – 11.xx"><option value="10.00">10.00</option><option value="11.00">11.00</option><option value="11.02">11.02</option></optgroup>
+<optgroup label="11.50 – 12.02"><option value="11.50">11.50</option><option value="12.02">12.02</option></optgroup>
+<optgroup label="12.50 – 13.52"><option value="12.50">12.50</option><option value="13.00">13.00</option><option value="13.02">13.02</option><option value="13.50">13.50</option><option value="13.52">13.52</option></optgroup>
+<optgroup label="14.xx"><option value="14.00">14.00</option><option value="14.01">14.01</option><option value="14.02">14.02</option><option value="14.03">14.03</option><option value="14.04">14.04</option></optgroup>
+</select>
+<div class="compat" id="compat" aria-live="polite"><strong>—</strong><span>Select the exact version installed on your console.</span></div>
+<a class="primary" id="launch" href="https://patnawa.github.io/GoldhenPS4/g2all/" target="_blank" rel="noopener noreferrer">OPEN COMMUNITY HOST <span>↗</span></a>
+<p class="fine">MIGO is a guide and launcher, not an exploit. This opens the upstream community host in a new tab. Compatibility notes reflect that project's published information and are not independently verified by MIGO.</p></section>
+<section class="grid">
+<article class="tile"><span class="num">02 / BEFORE YOU START</span><h3>Check your system version</h3><p>On PS4, open Settings → System → System Information. Match the full version number exactly before opening a community host.</p></article>
+<article class="tile"><span class="num">03 / STAY SAFE</span><h3>Do not update casually</h3><p>Do not update your console just to use a host. Review the upstream project's current instructions and stop if your exact version is not supported.</p></article>
+<article class="tile"><span class="num">04 / OFFLINE</span><h3>What gets cached?</h3><p>MIGO can cache its own guide files after the first visit. The external community host must manage its own exploit and offline cache separately.</p></article>
+<article class="tile"><span class="num">05 / REMEMBER</span><h3>Your selection is saved</h3><p>MIGO remembers the firmware you selected in this browser. Always verify it against System Information; the website cannot reliably detect it automatically.</p></article>
+</section>
+<footer><span>MIGO PS4 HOST</span><span>INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</span></footer>
+</main></div><script src="./app.js"></script></body></html>
