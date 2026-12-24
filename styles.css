@@ -60,11 +60,11 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:42px 0 12px;pa
 
 /* Firmware picker */
 .firmware-groups{display:grid;gap:17px;margin:12px 0 20px}
-.firmware-group{display:grid;gap:9px}
-.group-label{font-size:9px;letter-spacing:1.6px;color:#8fa5c4;font-weight:850}
+.firmware-group{display:grid;gap:9px;padding:12px;border:1px solid rgba(119,157,205,.10);border-radius:12px;background:rgba(4,11,23,.24)}
+.group-label{font-size:9px;letter-spacing:1.8px;color:#8fa5c4;font-weight:900;text-transform:uppercase}
 .version-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:9px}
-.version-btn{min-height:46px;border:1px solid #344b6b;border-radius:9px;background:linear-gradient(145deg,#0b1628,#0a1120);color:#c8d8ed;font:750 13px inherit;letter-spacing:.3px;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+.version-btn{min-height:46px;border:1px solid #344b6b;border-radius:9px;background:linear-gradient(145deg,#0b1628,#0a1120);color:#c8d8ed;font-family:inherit;font-size:13px;font-weight:750;letter-spacing:.3px;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
 .version-btn:hover{border-color:rgba(70,229,255,.65);transform:translateY(-2px);background:#10243a}
-.version-btn.selected{border-color:var(--cyan);color:#06101e;background:linear-gradient(110deg,#42dff7,#6d91ff);box-shadow:0 0 0 2px rgba(70,229,255,.13),0 7px 20px rgba(58,174,255,.17)}
-.version-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.version-btn.selected{border-color:var(--cyan);color:#06101e;background:linear-gradient(110deg,#42dff7,#6d91ff);box-shadow:0 0 0 2px rgba(70,229,255,.16),0 0 24px rgba(70,229,255,.20),0 7px 20px rgba(58,174,255,.17);transform:translateY(-1px)}
+.version-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}\n.version-btn:active{transform:scale(.97)}\n.firmware-groups{scroll-margin-top:24px}
 @media(max-width:600px){.version-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.version-btn{min-height:44px}}
