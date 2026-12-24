@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Migo PS4 Host — an independent, firmware-aware host dashboard.">
+  <title>Migo PS4 Host</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="mark">M</span><span>MIGO<span class="muted"> / PS4 HOST</span></span></a><span class="status"><i></i> HOST DASHBOARD</span></header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">INDEPENDENT COMMUNITY PROJECT</p>
+        <h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1>
+        <p class="intro">A clean, firmware-aware starting point for your PS4 setup. Choose your system version to see the relevant host route and compatibility notes.</p>
+        <div class="device"><span>DETECTED FIRMWARE</span><strong id="detected">Checking browser…</strong><small id="device-note">Browser detection is best-effort. Confirm the version in PS4 Settings.</small></div>
+      </section>
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">01 / COMPATIBILITY</p><h2>Select firmware</h2></div><span class="chip">PS4 / PS4 SLIM / PRO</span></div>
+        <label class="select-label" for="firmware">SYSTEM SOFTWARE VERSION</label>
+        <select id="firmware">
+          <option value="13.52">13.52</option><option value="13.50">13.50</option><option value="13.02">13.02</option>
+          <option value="12.02">12.02</option><option value="11.00">11.00</option><option value="9.00">9.00</option>
+          <option value="7.00">7.00</option><option value="6.72">6.72</option><option value="5.05">5.05</option>
+        </select>
+        <div class="compat" id="compat"><strong>13.52</strong><span>Current target profile. Verify the selected host's release notes before running anything.</span></div>
+        <a class="primary" id="launch" href="https://patnawa.github.io/GoldhenPS4/" target="_blank" rel="noopener noreferrer">OPEN REFERENCED HOST <span>↗</span></a>
+        <p class="fine">The launch link currently opens an upstream community host. This repository contains the Migo dashboard and offline shell; it does not yet bundle or execute exploit code or GoldHEN payloads.</p>
+      </section>
+      <section class="grid">
+        <article class="tile"><span class="num">02</span><h3>Offline shell</h3><p>The dashboard files can be cached after the first successful visit. Exploit assets are not cached by this starter build.</p></article>
+        <article class="tile"><span class="num">03</span><h3>Safety first</h3><p>Use only files you trust, check their source and license, and never update firmware just to follow a host guide.</p></article>
+      </section>
+      <footer><span>MIGO PS4 HOST</span><span>COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</span></footer>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
