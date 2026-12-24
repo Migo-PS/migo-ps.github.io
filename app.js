@@ -1,4 +1,4 @@
-const select = document.querySelector("#firmware");
+const buttons = [...document.querySelectorAll(".version-btn")];
 const detected = document.querySelector("#detected");
 const note = document.querySelector("#device-note");
 const compat = document.querySelector("#compat");
@@ -16,13 +16,21 @@ const profiles = {
 "14.02":{ok:true,range:"14.00 / 14.02",method:"afterglow (APM UAF)"},"14.03":{ok:false,range:"Unsupported",method:"Explicitly unsupported by the upstream host."},
 "14.04":{ok:true,range:"14.04",method:"afunix chain"}
 };
-function renderProfile(){
- const version=select.value, profile=profiles[version];
- detected.textContent=version; compat.replaceChildren();
+let selected = "13.52";
+function renderProfile(version){
+ const profile=profiles[version];
+ selected=version;
+ buttons.forEach(button=>{
+  const active=button.dataset.version===version;
+  button.classList.toggle("selected",active);
+  button.setAttribute("aria-pressed",String(active));
+ });
+ detected.textContent=version;
+ compat.replaceChildren();
  const heading=document.createElement("strong"); heading.textContent=version;
  const description=document.createElement("span");
  if(profile && profile.ok){
-  description.textContent="UPSTREAM LISTED · "+profile.range+" · "+profile.method+". Published claim only; success is not guaranteed.";
+  description.textContent="UPSTREAM LISTED · "+profile.range+" · "+profile.method+". Published compatibility information only; success is not guaranteed.";
   compat.dataset.state="ok"; launch.href="https://patnawa.github.io/GoldhenPS4/g2all/";
   launch.setAttribute("aria-disabled","false"); launch.classList.remove("disabled"); launch.removeAttribute("tabindex");
  }else{
@@ -32,11 +40,11 @@ function renderProfile(){
  compat.append(heading,description);
  try{localStorage.setItem(STORAGE_KEY,version);}catch(_){}
 }
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&profiles[saved])select.value=saved;}catch(_){}
+buttons.forEach(button=>button.addEventListener("click",()=>renderProfile(button.dataset.version)));
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&profiles[saved])selected=saved;}catch(_){}
 note.textContent="Verify this number in Settings → System → System Information. MIGO cannot detect it automatically.";
-select.addEventListener("change",renderProfile);
+renderProfile(selected);
 launch.addEventListener("click",event=>{if(launch.getAttribute("aria-disabled")==="true")event.preventDefault();});
-renderProfile();
 if("serviceWorker" in navigator && location.protocol!=="file:"){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>console.info("MIGO offline shell is unavailable in this browser.")));
 }
