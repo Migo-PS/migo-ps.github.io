@@ -44,6 +44,11 @@ function renderProfile() {
     compat.dataset.state = "warning";
   }
   compat.append(heading, description);
+  const launch = document.querySelector("#launch");
+  launch.setAttribute("aria-disabled", String(!profile.ok));
+  launch.classList.toggle("disabled", !profile.ok);
+  launch.href = profile.ok ? "https://patnawa.github.io/GoldhenPS4/g2all/" : "#";
+  launch.onclick = profile.ok ? null : event => event.preventDefault();
 }
 select.addEventListener("change", renderProfile);
 
