@@ -12,16 +12,15 @@
 <p class="intro">Choose the exact system software version shown on your PS4, then press RUN GOLDHEN. The upstream host detects the console firmware and selects its matching exploit route automatically for supported versions.</p>
 <div class="device"><span>YOUR SELECTED FIRMWARE</span><strong id="detected">Manual selection</strong><small id="device-note">Confirm your version in Settings → System → System Information.</small></div></section>
 <section class="panel"><div class="section-head"><div><p class="eyebrow">01 / COMPATIBILITY CHECK</p><h2>Select your firmware</h2></div><span class="chip">PS4 · SLIM · PRO</span></div>
-<label class="select-label" for="firmware">SYSTEM SOFTWARE VERSION</label>
-<select id="firmware">
-<optgroup label="5.xx"><option value="5.05">5.05</option><option value="5.07">5.07</option></optgroup>
-<optgroup label="7.xx – 8.xx"><option value="7.00">7.00</option><option value="8.52">8.52</option></optgroup>
-<optgroup label="9.xx"><option value="9.00">9.00</option><option value="9.60">9.60</option></optgroup>
-<optgroup label="10.xx – 11.xx"><option value="10.00">10.00</option><option value="11.00">11.00</option><option value="11.02">11.02</option></optgroup>
-<optgroup label="11.50 – 12.02"><option value="11.50">11.50</option><option value="12.02">12.02</option></optgroup>
-<optgroup label="12.50 – 13.52"><option value="12.50">12.50</option><option value="13.00">13.00</option><option value="13.02">13.02</option><option value="13.50">13.50</option><option value="13.52">13.52</option></optgroup>
-<optgroup label="14.xx"><option value="14.00">14.00</option><option value="14.01">14.01</option><option value="14.02">14.02</option><option value="14.03">14.03</option><option value="14.04">14.04</option></optgroup>
-</select>
+<div class="firmware-groups" id="firmware-groups" aria-label="Choose PS4 system software version">
+<div class="firmware-group"><span class="group-label">5.xx</span><div class="version-grid"><button class="version-btn" type="button" data-version="5.05">5.05</button><button class="version-btn" type="button" data-version="5.07">5.07</button></div></div>
+<div class="firmware-group"><span class="group-label">7.xx – 8.xx</span><div class="version-grid"><button class="version-btn" type="button" data-version="7.00">7.00</button><button class="version-btn" type="button" data-version="8.52">8.52</button></div></div>
+<div class="firmware-group"><span class="group-label">9.xx</span><div class="version-grid"><button class="version-btn" type="button" data-version="9.00">9.00</button><button class="version-btn" type="button" data-version="9.60">9.60</button></div></div>
+<div class="firmware-group"><span class="group-label">10.xx – 11.xx</span><div class="version-grid"><button class="version-btn" type="button" data-version="10.00">10.00</button><button class="version-btn" type="button" data-version="11.00">11.00</button><button class="version-btn" type="button" data-version="11.02">11.02</button></div></div>
+<div class="firmware-group"><span class="group-label">11.50 – 12.02</span><div class="version-grid"><button class="version-btn" type="button" data-version="11.50">11.50</button><button class="version-btn" type="button" data-version="12.02">12.02</button></div></div>
+<div class="firmware-group"><span class="group-label">12.50 – 13.52</span><div class="version-grid"><button class="version-btn" type="button" data-version="12.50">12.50</button><button class="version-btn" type="button" data-version="13.00">13.00</button><button class="version-btn" type="button" data-version="13.02">13.02</button><button class="version-btn" type="button" data-version="13.50">13.50</button><button class="version-btn" type="button" data-version="13.52">13.52</button></div></div>
+<div class="firmware-group"><span class="group-label">14.xx</span><div class="version-grid"><button class="version-btn" type="button" data-version="14.00">14.00</button><button class="version-btn" type="button" data-version="14.01">14.01</button><button class="version-btn" type="button" data-version="14.02">14.02</button><button class="version-btn" type="button" data-version="14.03">14.03</button><button class="version-btn" type="button" data-version="14.04">14.04</button></div></div>
+</div>
 <div class="compat" id="compat" aria-live="polite"><strong>—</strong><span>Select the exact version installed on your console.</span></div>
 <a class="primary" id="launch" href="https://patnawa.github.io/GoldhenPS4/g2all/" target="_blank" rel="noopener noreferrer">RUN GOLDHEN <span>↗</span></a>
 <p class="fine">MIGO is the firmware selector and launcher; the upstream host performs firmware detection and runs the matching published route. On first use, the PS4 browser may need to install the offline cache and be closed and reopened as instructed. Exploit success is not guaranteed. Unsupported versions remain blocked.</p></section>
