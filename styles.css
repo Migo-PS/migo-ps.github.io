@@ -124,3 +124,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:42px 0 12px;pa
 .banner-tagline i{color:#16caff;font-style:normal;padding:0 5px}
 .banner-controller{position:absolute;right:0;bottom:-18px;font-size:clamp(52px,7vw,82px);filter:drop-shadow(0 0 18px rgba(0,126,255,.85));transform:rotate(-8deg)}
 @media(max-width:650px){.migo-banner{grid-template-columns:1fr;gap:22px;min-height:0;padding:24px 18px 60px}.banner-portrait{width:min(64vw,230px)}.banner-credit{width:min(82%,300px)}.banner-main{padding-bottom:12px}.ps-symbol{height:58px;font-size:54px}.ps-symbol b{font-size:35px}.banner-title{font-size:clamp(46px,13vw,68px)}.banner-subtitle{font-size:clamp(32px,9vw,48px)}.banner-tagline{margin-top:16px;font-size:11px;letter-spacing:3px}.banner-controller{right:2px;bottom:-42px;font-size:54px}}
+
+/* Use the exact approved artwork as the site hero */
+.migo-banner.migo-banner-image{display:block;min-height:0;margin:26px 0 8px;padding:0;overflow:hidden;border:1px solid rgba(39,143,255,.58);border-radius:18px;background:#020714;box-shadow:0 0 38px rgba(0,91,255,.2)}
+.migo-banner.migo-banner-image>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:inherit}
