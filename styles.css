@@ -80,3 +80,25 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:42px 0 12px;pa
 .creator-copy p{margin:7px 0 0;color:var(--muted);font-size:11px}
 .creator-mark{margin-left:auto;color:rgba(70,229,255,.08);font-size:78px;font-weight:950;line-height:1}
 @media(max-width:600px){.creator{gap:15px;padding:16px}.creator-photo{flex-basis:84px;width:84px;height:84px}.creator-mark{font-size:54px}}
+
+
+/* Creator layout: portrait left, MIGO PS4 HOST identity right */
+.creator{justify-content:flex-start;gap:clamp(24px,5vw,58px);padding:22px 28px}
+.creator-profile{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.creator-photo{width:112px;height:112px;flex-basis:112px}
+.creator-credit{font-size:10px;letter-spacing:2px;font-weight:850;color:#a9bad4;white-space:nowrap}
+.creator-credit strong{color:var(--cyan);margin-left:4px;text-shadow:0 0 14px rgba(70,229,255,.3)}
+.creator-brand{display:flex;align-items:center;gap:17px;min-width:0}
+.creator-brand-mark{display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;border:1px solid rgba(70,229,255,.58);border-radius:17px;background:linear-gradient(145deg,rgba(70,229,255,.20),rgba(84,123,255,.16));color:var(--cyan);font-size:36px;font-weight:950;box-shadow:0 0 30px rgba(70,229,255,.18),inset 0 0 20px rgba(70,229,255,.08)}
+.creator-brand-copy h2{margin:8px 0 0;font-size:clamp(21px,4vw,32px);letter-spacing:1px}
+.creator-brand-copy h2 span{color:var(--cyan);text-shadow:0 0 20px rgba(70,229,255,.2)}
+.creator-brand-copy p{margin:8px 0 0;color:var(--muted);font-size:11px}
+@media(max-width:600px){
+ .creator{gap:18px;padding:17px 14px}
+ .creator-photo{width:88px;height:88px;flex-basis:88px}
+ .creator-credit{font-size:8px;letter-spacing:1.3px}
+ .creator-brand{gap:11px}
+ .creator-brand-mark{flex-basis:48px;width:48px;height:48px;border-radius:13px;font-size:27px}
+ .creator-brand-copy h2{font-size:19px;letter-spacing:.4px}
+ .creator-brand-copy p{font-size:9px}
+}
