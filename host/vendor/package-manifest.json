@@ -87,9 +87,36 @@
     }
   ],
   "migoStatus": {
-    "mirroredFiles": [],
+    "mirroredFiles": [
+      "host/index.html",
+      "host/1405/index.html",
+      "host/1405/rpc_worker.js",
+      "host/js/core.js",
+      "host/js/int64.js",
+      "host/js/jb.js",
+      "host/js/mem.js",
+      "host/js/ps4_offsets.js",
+      "host/js/rpc_worker.js",
+      "host/js/chain_afunix.js",
+      "host/js/stages/01_fire_bh.js",
+      "host/js/stages/02_hen_def.js",
+      "host/src/kernel.js",
+      "host/src/lapse.js",
+      "host/src/main.js",
+      "host/src/misc.js",
+      "host/src/ps4/afterglow.js",
+      "host/src/ps4/impl.js",
+      "host/src/thread.js",
+      "host/src/userland.js",
+      "host/src/worker.js",
+      "host/1405/cache.appcache",
+      "LICENSE",
+      "README.md"
+    ],
+    "mirroredSourceCommit": "e915ba6cf3de1d0d8a9713b8817471a61e7a8512",
     "binariesIncluded": false,
     "offlineExploitReady": false,
-    "reason": "GitHub connector cannot transfer binary blobs. Binary-specific provenance/redistribution terms are not fully established. MIGO links to the upstream archive and host instead of falsely claiming local/offline inclusion."
+    "runtimeIntegrated": false,
+    "reason": "AGPL-3.0 source snapshot mirrored under host/vendor/upstream with license and attribution. Binary payload and GoldHEN assets remain excluded pending binary-specific redistribution confirmation and file upload; mirrored source is not wired into the live host runtime."
   }
 }
