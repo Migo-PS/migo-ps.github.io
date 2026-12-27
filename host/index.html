@@ -32,7 +32,15 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="item"><div><strong>GoldHEN payload</strong><br><small>Payload-specific provenance and redistribution permission required</small></div><span class="pending">LOCKED</span></div>
 <div class="item"><div><strong>Third-party dependencies</strong><br><small>Individual license and integrity review required</small></div><span class="pending">LOCKED</span></div>
 </div></section>
-<section class="panel"><h2>05 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
+<section class="panel"><div class="head"><h2>05 / MIGO Integrity Manager</h2><span class="tag">SHA-256 CHECK</span></div>
+<p>Select a local component file and compare its SHA-256 digest with a trusted digest supplied by its verified publisher. A calculated digest alone does not prove a file is safe or authentic.</p>
+<div class="checker"><label for="integrity-component">Component</label><select id="integrity-component" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"><option value="Exploit runtime">Exploit runtime</option><option value="GoldHEN payload">GoldHEN payload</option><option value="Third-party dependency">Third-party dependency</option><option value="Other component">Other component</option></select></div>
+<div class="checker"><label for="integrity-file">Choose local file (not uploaded)</label><input id="integrity-file" type="file" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
+<div class="checker"><label for="expected-hash">Trusted expected SHA-256 (64 hexadecimal characters)</label><input id="expected-hash" placeholder="Paste digest from verified publisher" autocomplete="off" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
+<div class="checkrow"><button class="primary" id="verify-integrity">CALCULATE &amp; COMPARE</button></div>
+<div class="status" id="integrity-result" aria-live="polite">No file selected. Components remain locked until provenance, permission and compatibility are independently verified.</div>
+<p class="fine">The selected file is read locally in your browser; it is not sent to MIGO. Matching hashes confirm byte-for-byte equality with the supplied expected digest only. They do not grant redistribution rights or prove compatibility.</p></section>
+<section class="panel"><h2>06 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
 <footer>MIGO PS4 HOST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</footer>
 </main>
 <script>
@@ -57,6 +65,23 @@ document.querySelector("#run-readiness").addEventListener("click",()=>{
  readinessSummary.textContent="Readiness report completed. This is a browser and data-entry check only—not a jailbreak test. No exploit or payload was downloaded, executed or installed.";
 });
 
+const integrityButton=document.querySelector("#verify-integrity");
+integrityButton.addEventListener("click",async()=>{
+ const file=document.querySelector("#integrity-file").files[0];
+ const expected=document.querySelector("#expected-hash").value.trim().toLowerCase();
+ const out=document.querySelector("#integrity-result");
+ if(!file){out.textContent="Choose a local file first. No file was read.";return;}
+ if(!/^[a-f0-9]{64}$/.test(expected)){out.textContent="Enter a valid 64-character SHA-256 digest from a trusted source. No comparison was made.";return;}
+ if(!window.crypto||!crypto.subtle){out.textContent="Web Crypto is unavailable. Open the host over HTTPS in a supported browser.";return;}
+ integrityButton.disabled=true;
+ try{
+  const digest=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+  const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+  const match=actual===expected;
+  out.innerHTML="<strong>"+(match?"HASH MATCH":"HASH MISMATCH")+"</strong><br>Component: "+document.querySelector("#integrity-component").value+"<br>File: "+file.name+"<br>SHA-256: <code style='overflow-wrap:anywhere'>"+actual+"</code><br>"+(match?"Bytes match the expected digest supplied.":"The file does not match the expected digest. Do not use it.")+"<br><strong>Runtime remains LOCKED.</strong>";
+ }catch(e){out.textContent="Could not calculate the digest for this file.";}
+ finally{integrityButton.disabled=false;}
+});
 const cacheName="migo-host-shell-v2",files=["./","./index.html","./sw.js"];
 const cacheStatus=document.querySelector("#cache-status"),cacheButton=document.querySelector("#cache");
 if("serviceWorker" in navigator && location.protocol!=="file:"){
