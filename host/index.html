@@ -53,7 +53,8 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="checker"><label for="ledger-license">License / permission reference</label><input id="ledger-license" placeholder="Exact license and permission scope" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
 <div class="checker"><label for="ledger-sha">SHA-256 digest</label><input id="ledger-sha" placeholder="64 hexadecimal characters" autocomplete="off" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
 <div class="checker"><label for="ledger-permission">Redistribution permission status</label><select id="ledger-permission" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"><option value="not_verified">Not verified</option><option value="verified">Verified for this exact component and use</option><option value="not_applicable">Not applicable / first-party</option></select></div>
-<div class="checkrow"><button class="primary" id="save-ledger-draft">SAVE LOCAL DRAFT</button><button id="export-ledger">EXPORT MANIFEST JSON</button></div>
+<div class="checker"><label for="import-manifest">Import edited manifest JSON</label><input id="import-manifest" type="file" accept="application/json,.json" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
+<div class="checkrow"><button id="import-ledger">VALIDATE &amp; IMPORT</button><button class="primary" id="save-ledger-draft">SAVE LOCAL DRAFT</button><button id="export-ledger">EXPORT MANIFEST JSON</button></div>
 <div class="status" id="ledger-editor-status" aria-live="polite">No local edits saved yet.</div>
 <h3 style="margin-top:20px">Local change history</h3><div class="list" id="ledger-history"><div class="item"><small>No changes recorded in this browser.</small></div></div>
 <p class="fine">History is stored only in this browser on this device. Export the manifest to preserve edits elsewhere. This editor never unlocks executable components.</p></section>
@@ -109,6 +110,22 @@ function renderProvenanceLedger(){
  });
  summary.textContent="Manifest version "+(activeManifest.manifestVersion||"unknown")+" · "+activeManifest.components.length+" component records. No component is enabled by this ledger.";
 }
+function validateImportedManifest(data){
+ if(!data||typeof data!=="object"||!Array.isArray(data.components)||data.components.length>100)throw new Error("Manifest must contain a components array (maximum 100 records).");
+ const ids=new Set();
+ const components=data.components.map(item=>{
+  if(!item||typeof item!=="object"||typeof item.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,63}$/.test(item.id))throw new Error("Every component needs a valid unique id.");
+  if(ids.has(item.id))throw new Error("Duplicate component id: "+item.id);ids.add(item.id);
+  const clean={...item};
+  ["name","version","sourceUrl","license","sha256","permissionStatus","status"].forEach(key=>{if(clean[key]!==undefined&&typeof clean[key]!=="string")throw new Error("Invalid field type: "+key);});
+  if(clean.sha256&&!/^[a-f0-9]{64}$/i.test(clean.sha256))throw new Error("Invalid SHA-256 digest for "+clean.id);
+  if(clean.sourceUrl&&!/^https:\/\//i.test(clean.sourceUrl))throw new Error("Source URL must use HTTPS for "+clean.id);
+  clean.status="locked";
+  if(!clean.permissionStatus)clean.permissionStatus="not_verified";
+  return clean;
+ });
+ return {...data,manifestVersion:String(data.manifestVersion||"1.0.0"),components};
+}
 function setupLedgerEditor(){
  const select=document.querySelector("#ledger-component");
  select.replaceChildren();
@@ -122,6 +139,20 @@ function setupLedgerEditor(){
   document.querySelector("#ledger-permission").value=item.permissionStatus||"not_verified";
  }
  select.addEventListener("change",fill);fill();renderLedgerHistory();
+ document.querySelector("#import-ledger").addEventListener("click",async()=>{
+  const file=document.querySelector("#import-manifest").files[0],out=document.querySelector("#ledger-editor-status");
+  if(!file){out.textContent="Choose a JSON manifest file first.";return;}
+  try{
+   const parsed=JSON.parse(await file.text());
+   const checked=validateImportedManifest(parsed);
+   activeManifest=checked;
+   const history=readLedgerHistory();history.unshift({at:new Date().toISOString(),component:"Manifest import",changes:["Imported and validated "+checked.components.length+" component records"]});
+   try{localStorage.setItem("migo-ledger-history-v1",JSON.stringify(history.slice(0,50)));}catch(e){}
+   renderProvenanceLedger();setupLedgerEditorAfterImport();renderLedgerHistory();
+   out.textContent="Manifest structure validated and imported as a local draft. All imported components remain LOCKED. Export to review and publish.";
+  }catch(e){out.textContent="Import rejected: "+e.message;}
+ });
+
  document.querySelector("#save-ledger-draft").addEventListener("click",()=>{
   const item=activeManifest.components.find(x=>x.id===select.value);if(!item)return;
   const digest=document.querySelector("#ledger-sha").value.trim().toLowerCase();
@@ -142,6 +173,19 @@ function setupLedgerEditor(){
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="integrity-manifest.json";a.click();URL.revokeObjectURL(url);
   document.querySelector("#ledger-editor-status").textContent="Manifest export prepared. Review the JSON before committing it to GitHub.";
  });
+}
+function setupLedgerEditorAfterImport(){
+ const select=document.querySelector("#ledger-component");select.replaceChildren();
+ activeManifest.components.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.name||item.id;select.append(option);});
+ select.onchange=()=>{
+  const item=activeManifest.components.find(x=>x.id===select.value);if(!item)return;
+  document.querySelector("#ledger-version").value=item.version||"";
+  document.querySelector("#ledger-source").value=item.sourceUrl||"";
+  document.querySelector("#ledger-license").value=item.license||"";
+  document.querySelector("#ledger-sha").value=item.sha256||"";
+  document.querySelector("#ledger-permission").value=item.permissionStatus||"not_verified";
+ };
+ select.dispatchEvent(new Event("change"));
 }
 function readLedgerHistory(){try{return JSON.parse(localStorage.getItem("migo-ledger-history-v1")||"[]");}catch(e){return [];}}
 function renderLedgerHistory(){
