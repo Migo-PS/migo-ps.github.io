@@ -1,0 +1,95 @@
+{
+  "package": "MIGO PS4 Host Component Catalog",
+  "schemaVersion": 1,
+  "updated": "2026-12-27",
+  "upstream": {
+    "name": "X-F1REBALL-X/ps4-jb",
+    "url": "https://github.com/X-F1REBALL-X/ps4-jb",
+    "liveHost": "https://x-f1reball-x.github.io/ps4-jb/",
+    "archive": "https://github.com/X-F1REBALL-X/ps4-jb/archive/refs/heads/master.zip",
+    "branch": "master",
+    "commit": "e915ba6cf3de1d0d8a9713b8817471a61e7a8512",
+    "license": "AGPL-3.0",
+    "licenseFile": "https://github.com/X-F1REBALL-X/ps4-jb/blob/master/LICENSE",
+    "readme": "https://github.com/X-F1REBALL-X/ps4-jb/blob/master/README.md"
+  },
+  "compatibilityDeclaredByUpstream": {
+    "firmware": "9.00–14.05",
+    "goldhen": [
+      "v2.4b19 (9.00–14.04)",
+      "v2.4b19.3 (14.05)"
+    ],
+    "caveat": "PS4 Pro on 14.04 is reported unsupported by upstream. This is upstream's claim, not MIGO testing."
+  },
+  "files": [
+    {
+      "path": "host/index.html",
+      "kind": "host UI",
+      "gitBlob": "0ae22410067d04c7888c18348340ae6807671c96",
+      "bytes": 44229,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/js/core.js",
+      "kind": "runtime source",
+      "gitBlob": "5106f81879633c6451238d1c09dec2d727fbcc05",
+      "bytes": 40998,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/js/jb.js",
+      "kind": "exploit source",
+      "gitBlob": "b4ae01dbf9123690370dcb5892605b9c51f2bccb",
+      "bytes": 112919,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/js/chain_afunix.js",
+      "kind": "exploit source",
+      "gitBlob": "5cfb69919c057fcc69084635200f2b3dfd25bc43",
+      "bytes": 1253008,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/js/stages/01_fire_bh.js",
+      "kind": "exploit stage",
+      "gitBlob": "73edda6c2c17382eebb3c6d8f38933589ec371fc",
+      "bytes": 238413,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/js/stages/02_hen_def.js",
+      "kind": "GoldHEN loader stage",
+      "gitBlob": "d55c2c0de051449b7599edb408897154bcdc30d6",
+      "bytes": 13560,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/src/ps4/payload.bin",
+      "kind": "binary payload",
+      "gitBlob": "5ae778eea3534561184863c19c32f20d0ff57fae",
+      "bytes": 324984,
+      "redistribution": "Included upstream; confirm contributor-specific terms before mirroring"
+    },
+    {
+      "path": "host/1405/goldhen.bin",
+      "kind": "GoldHEN binary",
+      "gitBlob": "d8eb2335d60cdf3aabfad89c27c0ce0a207daef2",
+      "bytes": 326808,
+      "redistribution": "GoldHEN team attribution; confirm binary-specific terms before mirroring"
+    },
+    {
+      "path": "host/1405/index.html",
+      "kind": "firmware-specific host",
+      "gitBlob": "7e9c2b691f5f827f2b1b92e4d26a3f0ca6346e75",
+      "bytes": 151966,
+      "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    }
+  ],
+  "migoStatus": {
+    "mirroredFiles": [],
+    "binariesIncluded": false,
+    "offlineExploitReady": false,
+    "reason": "GitHub connector cannot transfer binary blobs. Binary-specific provenance/redistribution terms are not fully established. MIGO links to the upstream archive and host instead of falsely claiming local/offline inclusion."
+  }
+}
