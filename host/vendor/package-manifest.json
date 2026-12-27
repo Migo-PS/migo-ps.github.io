@@ -88,6 +88,15 @@
       "gitBlob": "7e9c2b691f5f827f2b1b92e4d26a3f0ca6346e75",
       "bytes": 151966,
       "redistribution": "AGPL-3.0 source; retain notices and corresponding source"
+    },
+    {
+      "path": "host/1405/f.ttf",
+      "kind": "font asset",
+      "gitBlob": "5c220bd43ede2ac789cf833579d4ab67fde1ee96",
+      "bytes": 32768,
+      "redistribution": "Confirm font-specific redistribution terms before mirroring",
+      "uploadVerified": true,
+      "sha256": "2efdae542f366a838a5750fcfceba685e370e6fa70b5b0f86b3118ff9cf2abac"
     }
   ],
   "migoStatus": {
@@ -127,6 +136,7 @@
       "host/src/ps4/payload.bin",
       "host/1405/goldhen.bin",
       "host/1405/f.ttf"
-    ]
+    ],
+    "verificationNote": "All three files were extracted from the user-provided ZIP and their Git blob SHA-1 values matched the inspected upstream inventory; SHA-256 digests are recorded per file. Verification confirms byte identity only, not safety, compatibility, licensing, redistribution permission, or successful runtime operation."
   }
 }
