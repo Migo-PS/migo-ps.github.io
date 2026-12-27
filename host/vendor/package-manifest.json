@@ -130,7 +130,7 @@
     "binariesIncluded": true,
     "offlineExploitReady": false,
     "runtimeIntegrated": false,
-    "reason": "The three binary/font assets are now present in the public MIGO repository and their Git blob SHA-1 values match the inspected upstream inventory. GoldHEN redistribution permission was affirmed by the user. Offline readiness and runtime integration remain unverified.",
+    "reason": "A complete isolated upstream runtime snapshot is staged at host/runtime with expected relative paths; the MIGO host now links to it and the service worker/offline cache list its assets. Physical PS4 execution and offline behavior remain untested.",
     "uploadedArchiveVerified": true,
     "binaryFilesLocallyVerified": [
       "host/src/ps4/payload.bin",
@@ -142,6 +142,11 @@
       "host/src/ps4/payload.bin",
       "host/1405/goldhen.bin",
       "host/1405/f.ttf"
-    ]
+    ],
+    "runtimeSnapshotPath": "host/runtime/",
+    "runtimeSnapshotFiles": 27,
+    "localRuntimeLinked": true,
+    "offlineAssetsConfigured": true,
+    "offlineCacheName": "migo-host-shell-v4"
   }
 }
