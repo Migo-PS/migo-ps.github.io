@@ -69,14 +69,18 @@
       "kind": "binary payload",
       "gitBlob": "5ae778eea3534561184863c19c32f20d0ff57fae",
       "bytes": 324984,
-      "redistribution": "Included upstream; confirm contributor-specific terms before mirroring"
+      "redistribution": "Included upstream; confirm contributor-specific terms before mirroring",
+      "uploadVerified": true,
+      "sha256": "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870"
     },
     {
       "path": "host/1405/goldhen.bin",
       "kind": "GoldHEN binary",
       "gitBlob": "d8eb2335d60cdf3aabfad89c27c0ce0a207daef2",
       "bytes": 326808,
-      "redistribution": "GoldHEN team attribution; confirm binary-specific terms before mirroring"
+      "redistribution": "GoldHEN team attribution; confirm binary-specific terms before mirroring",
+      "uploadVerified": true,
+      "sha256": "5c7b538a208b511785b803f37e285a403fbc2995f71a67ea7cea9b0c95f417cd"
     },
     {
       "path": "host/1405/index.html",
@@ -117,6 +121,12 @@
     "binariesIncluded": false,
     "offlineExploitReady": false,
     "runtimeIntegrated": false,
-    "reason": "AGPL-3.0 source snapshot mirrored under host/vendor/upstream with license and attribution. Binary payload and GoldHEN assets remain excluded pending binary-specific redistribution confirmation and file upload; mirrored source is not wired into the live host runtime."
+    "reason": "User-uploaded ZIP contains all three expected binary/font files and each Git blob SHA-1 exactly matches the upstream inventory. SHA-256 recorded for integrity. Files remain out of public MIGO until binary/font redistribution terms and technical runtime integration are confirmed.",
+    "uploadedArchiveVerified": true,
+    "binaryFilesLocallyVerified": [
+      "host/src/ps4/payload.bin",
+      "host/1405/goldhen.bin",
+      "host/1405/f.ttf"
+    ]
   }
 }
