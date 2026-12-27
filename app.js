@@ -134,7 +134,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
    await navigator.serviceWorker.register("./sw.js");
    const registration=await navigator.serviceWorker.ready;
    const cacheNames=await caches.keys();
-   const hasMigoCache=cacheNames.includes("migo-host-shell-v8");
+   const hasMigoCache=cacheNames.includes("migo-host-shell-v9");
    showOfflineStatus(hasMigoCache?"MIGO interface cache is ready on this browser.":"MIGO interface cache is not confirmed yet. Tap the button to prepare it.",hasMigoCache?"ok":"info");
   }catch(_){showOfflineStatus("Offline caching is unavailable right now.", "warning");}
  });
