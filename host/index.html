@@ -30,12 +30,15 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 const guides=[["5.05","5xx.html"],["5.07","5xx.html"],["7.00","7xx-8xx.html"],["8.52","7xx-8xx.html"],["9.00","9xx.html"],["9.60","9xx.html"],["10.00","10xx-11xx.html"],["11.02","10xx-11xx.html"],["11.50","1150-1202.html"],["12.02","1150-1202.html"],["12.50","1250-1352.html"],["13.00","1250-1352.html"],["13.02","1250-1352.html"],["13.52","1250-1352.html"],["14.00","14xx.html"],["14.01","14xx.html?version=14.01"],["14.02","14xx.html"],["14.03","14xx.html?version=14.03"],["14.04","14xx.html"]];
 const wrap=document.querySelector("#versions"),status=document.querySelector("#firmware-status");
 guides.forEach(([v,path])=>{const b=document.createElement("button");b.className="version";b.textContent=v;b.addEventListener("click",()=>{document.querySelectorAll(".version").forEach(x=>x.classList.remove("active"));b.classList.add("active");status.innerHTML="<strong>"+v+"</strong> selected. Opening the matching MIGO guide…";location.href="../firmware/"+path;});wrap.append(b);});
-const cacheName="migo-independent-shell-v1",files=["./","./index.html"];
+const cacheName="migo-host-shell-v2",files=["./","./index.html","./sw.js"];
 const cacheStatus=document.querySelector("#cache-status"),cacheButton=document.querySelector("#cache");
 if("serviceWorker" in navigator && location.protocol!=="file:"){
-const worker='const C="migo-independent-shell-v1";const F=["./","./index.html"];self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(C).then(c=>c.put(e.request,copy));}return r;}).catch(()=>caches.match(e.request).then(r=>r||Response.error())))});';
-const blob=new Blob([worker],{type:"text/javascript"}),swUrl=URL.createObjectURL(blob);
-navigator.serviceWorker.register(swUrl).then(()=>{cacheStatus.textContent="Service worker registered. You can cache the shell.";}).catch(()=>{cacheStatus.textContent="Service worker registration failed in this browser.";});
+navigator.serviceWorker.register("./sw.js").then(async registration=>{
+  await navigator.serviceWorker.ready;
+  cacheStatus.textContent="Offline service worker ready. Cache the MIGO shell below.";
+}).catch(()=>{
+  cacheStatus.textContent="Service worker registration failed. Check that the site is opened over HTTPS.";
+});
 }
-cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO host shell cached successfully. No exploit or payload files were downloaded."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
+cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO host interface and offline worker cached. No exploit or payload files were downloaded."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
 </script></body></html>
