@@ -45,6 +45,50 @@ try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&profiles[saved])sele
 note.textContent="Verify this number in Settings → System → System Information. MIGO cannot detect it automatically.";
 renderProfile(selected);
 launch.addEventListener("click",event=>{if(launch.getAttribute("aria-disabled")==="true")event.preventDefault();});
+const cacheButton=document.querySelector("#cache-site");
+const offlineStatus=document.querySelector("#offline-status");
+function showOfflineStatus(message,state="info"){
+ if(!offlineStatus)return;
+ offlineStatus.dataset.state=state;
+ const label=offlineStatus.querySelector("span");
+ if(label)label.textContent=message;
+}
+async function cacheMigoFiles(){
+ if(!("serviceWorker" in navigator)||!("caches" in window)){
+  showOfflineStatus("Offline caching is not available in this browser.", "warning");
+  return;
+ }
+ cacheButton.disabled=true;
+ cacheButton.textContent="CACHING…";
+ showOfflineStatus("Saving MIGO interface files to this browser…");
+ try{
+  const registration=await navigator.serviceWorker.ready;
+  const worker=registration.active||navigator.serviceWorker.controller;
+  if(!worker)throw new Error("No active service worker");
+  const result=await new Promise((resolve,reject)=>{
+   const channel=new MessageChannel();
+   const timeout=setTimeout(()=>reject(new Error("Cache request timed out")),15000);
+   channel.port1.onmessage=event=>{clearTimeout(timeout);resolve(event.data);};
+   worker.postMessage({type:"CACHE_MIGO_FILES"},[channel.port2]);
+  });
+  if(!result?.ok)throw new Error(result?.error||"Cache could not be completed");
+  showOfflineStatus("MIGO site files are cached. Exploit and GoldHEN files are not included.", "ok");
+ }catch(error){
+  showOfflineStatus("Could not confirm the offline cache. Reopen the page while online and try again.", "warning");
+ }finally{
+  cacheButton.disabled=false;
+  cacheButton.textContent="CACHE MIGO SITE FILES";
+ }
+}
+if(cacheButton)cacheButton.addEventListener("click",cacheMigoFiles);
 if("serviceWorker" in navigator && location.protocol!=="file:"){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>console.info("MIGO offline shell is unavailable in this browser.")));
+ window.addEventListener("load",async()=>{
+  try{
+   await navigator.serviceWorker.register("./sw.js");
+   const registration=await navigator.serviceWorker.ready;
+   const cacheNames=await caches.keys();
+   const hasMigoCache=cacheNames.includes("migo-host-shell-v8");
+   showOfflineStatus(hasMigoCache?"MIGO interface cache is ready on this browser.":"MIGO interface cache is not confirmed yet. Tap the button to prepare it.",hasMigoCache?"ok":"info");
+  }catch(_){showOfflineStatus("Offline caching is unavailable right now.", "warning");}
+ });
 }
