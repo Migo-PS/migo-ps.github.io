@@ -23,7 +23,7 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="item"><div><strong>Browser capabilities</strong><br><small>Not checked yet</small></div><span class="pending">WAITING</span></div>
 <div class="item"><div><strong>Firmware guide match</strong><br><small>Use the firmware checker above first</small></div><span class="pending">WAITING</span></div>
 <div class="item"><div><strong>Exploit / GoldHEN payload</strong><br><small>Still locked pending file provenance and redistribution permission</small></div><span class="pending">LOCKED</span></div>
-</div><div class="status" id="readiness-summary">No exploit or payload is loaded by this check.</div></section>
+</div><div class="status" id="readiness-summary">No exploit or payload is loaded by this check.</div><div class="checkrow"><button id="export-diagnostics">EXPORT DIAGNOSTICS REPORT</button></div><div class="status" id="diagnostics-detail">Run the check to build a local diagnostics report. The report contains browser capability results and manually entered values only.</div></section>
 <section class="panel"><div class="head"><h2>03 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><div class="status" id="cache-status">Offline cache has not been checked yet.</div></section>
 <section class="panel"><div class="head"><h2>04 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
 <div class="item"><div><strong>MIGO UI &amp; firmware navigation</strong><br><small>First-party project files</small></div><span class="pending">READY</span></div>
@@ -87,6 +87,39 @@ document.querySelector("#run-readiness").addEventListener("click",()=>{
  ];
  readiness.innerHTML=rows.map(([name,detail,state])=>'<div class="item"><div><strong>'+name+'</strong><br><small>'+detail+'</small></div><span class="pending">'+state+'</span></div>').join("");
  readinessSummary.textContent="Readiness report completed. This is a browser and data-entry check only—not a jailbreak test. No exploit or payload was downloaded, executed or installed.";
+ const secure=window.isSecureContext===true;
+ const sw=("serviceWorker" in navigator);
+ const cacheAPI=("caches" in window);
+ const wasm=("WebAssembly" in window);
+ const cryptoAPI=Boolean(window.crypto&&crypto.subtle);
+ const report={
+  product:"MIGO PS4 Host",
+  reportVersion:1,
+  generatedAt:new Date().toISOString(),
+  scope:"Browser and manually entered information only; not a PS4 hardware scan or jailbreak test.",
+  console:{model:model||null,modelFormatValid:modelOK},
+  firmware:{entered:input.value.trim()||null,exactGuideMatch:firmwareGuideMatched},
+  browser:{
+   userAgent:navigator.userAgent,
+   language:navigator.language||null,
+   online:navigator.onLine,
+   secureContext:secure,
+   serviceWorkerAPI:sw,
+   cacheStorageAPI:cacheAPI,
+   webAssemblyAPI:wasm,
+   webCryptoSubtleAPI:cryptoAPI
+  },
+  runtime:{exploit:"LOCKED",goldHEN:"LOCKED",payloadLoaded:false,automaticInstallation:false}
+ };
+ window.migoDiagnosticsReport=report;
+ const detail=document.querySelector("#diagnostics-detail");
+ detail.textContent="Report ready · HTTPS context: "+(secure?"Yes":"No")+" · Service Worker: "+(sw?"Available":"Unavailable")+" · Cache Storage: "+(cacheAPI?"Available":"Unavailable")+" · WebAssembly: "+(wasm?"Available":"Unavailable")+" · Web Crypto: "+(cryptoAPI?"Available":"Unavailable")+".";
+});
+document.querySelector("#export-diagnostics").addEventListener("click",()=>{
+ const out=document.querySelector("#diagnostics-detail");
+ if(!window.migoDiagnosticsReport){out.textContent="Run the readiness check before exporting the report.";return;}
+ downloadJsonFile("migo-diagnostics-report.json",window.migoDiagnosticsReport);
+ out.textContent="Diagnostics report exported locally. Review it before sharing; it includes your browser user-agent string and manually entered console model.";
 });
 
 let activeManifest=null;
@@ -221,7 +254,7 @@ function createMigoBackup(){
  return {format:"migo-ledger-backup",backupVersion:1,createdAt:new Date().toISOString(),manifest:activeManifest,history:readLedgerHistory()};
 }
 function downloadJsonFile(filename,data){
- const blob=new Blob([JSON.stringify(data,null,2)+"\\n"],{type:"application/json"});
+ const blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -247,9 +280,9 @@ document.querySelector("#restore-backup-button").addEventListener("click",async(
    if(!entry||typeof entry!=="object"||typeof entry.component!=="string"||typeof entry.at!=="string"||!Array.isArray(entry.changes)||entry.changes.length>30||!entry.changes.every(x=>typeof x==="string"))throw new Error("Invalid history entry in backup.");
    return {at:entry.at,component:entry.component.slice(0,120),changes:entry.changes.map(x=>x.slice(0,240))};
   });
-  activeManifest=restoredManifest;
   try{localStorage.setItem("migo-ledger-history-v1",JSON.stringify(restoredHistory));}
   catch(e){throw new Error("Browser storage could not save the restored history. Free some browser storage and retry.");}
+  activeManifest=restoredManifest;
   renderProvenanceLedger();setupLedgerEditorAfterImport();renderLedgerHistory();
   document.querySelector("#ledger-editor-status").textContent="Backup restored as a local draft. All imported components remain LOCKED.";
   out.textContent="Backup validated and restored successfully. Manifest and local change history are now loaded in this browser. Components remain LOCKED.";
