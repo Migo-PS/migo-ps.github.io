@@ -45,7 +45,19 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="list" id="provenance-ledger" aria-live="polite"><div class="item"><div><strong>Loading component ledger…</strong><br><small>Reading local manifest</small></div><span class="pending">CHECKING</span></div></div>
 <div class="status" id="ledger-summary">The ledger is informational. A listed source or license must be checked against the exact component and version.</div>
 <p class="fine">A project-level license does not automatically cover every bundled binary, exploit, payload, dependency, modification or redistribution method. Hashes must come from a trusted publisher or independently verified release.</p></section>
-<section class="panel"><h2>07 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
+<section class="panel"><div class="head"><h2>07 / Ledger editor &amp; change history</h2><span class="tag">LOCAL DRAFT</span></div>
+<p>Edit component metadata in this browser, save a local draft, then export the updated manifest. Changes are not written to GitHub automatically; publish the exported JSON through the repository after reviewing it.</p>
+<div class="checker"><label for="ledger-component">Select component</label><select id="ledger-component" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></select></div>
+<div class="checker"><label for="ledger-version">Version</label><input id="ledger-version" placeholder="Exact release/version" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
+<div class="checker"><label for="ledger-source">Source URL</label><input id="ledger-source" type="url" placeholder="https://..." style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
+<div class="checker"><label for="ledger-license">License / permission reference</label><input id="ledger-license" placeholder="Exact license and permission scope" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
+<div class="checker"><label for="ledger-sha">SHA-256 digest</label><input id="ledger-sha" placeholder="64 hexadecimal characters" autocomplete="off" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
+<div class="checker"><label for="ledger-permission">Redistribution permission status</label><select id="ledger-permission" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"><option value="not_verified">Not verified</option><option value="verified">Verified for this exact component and use</option><option value="not_applicable">Not applicable / first-party</option></select></div>
+<div class="checkrow"><button class="primary" id="save-ledger-draft">SAVE LOCAL DRAFT</button><button id="export-ledger">EXPORT MANIFEST JSON</button></div>
+<div class="status" id="ledger-editor-status" aria-live="polite">No local edits saved yet.</div>
+<h3 style="margin-top:20px">Local change history</h3><div class="list" id="ledger-history"><div class="item"><small>No changes recorded in this browser.</small></div></div>
+<p class="fine">History is stored only in this browser on this device. Export the manifest to preserve edits elsewhere. This editor never unlocks executable components.</p></section>
+<section class="panel"><h2>08 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
 <footer>MIGO PS4 HOST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</footer>
 </main>
 <script>
@@ -70,28 +82,74 @@ document.querySelector("#run-readiness").addEventListener("click",()=>{
  readinessSummary.textContent="Readiness report completed. This is a browser and data-entry check only—not a jailbreak test. No exploit or payload was downloaded, executed or installed.";
 });
 
+let activeManifest=null;
+function safeText(value){return String(value??"");}
 async function loadProvenanceLedger(){
  const list=document.querySelector("#provenance-ledger"),summary=document.querySelector("#ledger-summary");
  try{
   const response=await fetch("./integrity-manifest.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Manifest unavailable");
-  const manifest=await response.json();
-  const items=Array.isArray(manifest.components)?manifest.components:[];
-  list.innerHTML=items.map(item=>{
-   const verified=Boolean(item.sourceUrl&&item.version&&item.license&&item.sha256&&item.permissionStatus==="verified");
-   const label=verified?"EVIDENCE RECORDED":"UNVERIFIED";
-   const detail=[
-    "Version: "+(item.version||"Not recorded"),
-    "Source: "+(item.sourceUrl?"Recorded":"Not recorded"),
-    "License: "+(item.license||"Not verified"),
-    "SHA-256: "+(item.sha256||"Not supplied"),
-    "Redistribution: "+(item.permissionStatus||"not verified")
-   ].join(" · ");
-   return '<div class="item"><div><strong>'+String(item.name||"Unnamed component")+'</strong><br><small>'+detail+'</small></div><span class="pending">'+label+'</span></div>';
-  }).join("")||'<div class="item"><strong>No components registered</strong></div>';
-  summary.textContent="Manifest version "+(manifest.manifestVersion||"unknown")+" · "+items.length+" component records. No component is enabled by this ledger.";
- }catch(e){list.innerHTML='<div class="item"><div><strong>Ledger unavailable</strong><br><small>Could not load integrity-manifest.json</small></div><span class="pending">ERROR</span></div>';summary.textContent="The integrity ledger could not be read. Existing component locks remain in place.";}
+  activeManifest=await response.json();
+  if(!Array.isArray(activeManifest.components))throw new Error("Invalid component list");
+  renderProvenanceLedger();
+  setupLedgerEditor();
+ }catch(e){list.textContent="Ledger unavailable. Existing component locks remain in place.";summary.textContent="Could not load or validate integrity-manifest.json.";}
 }
+function renderProvenanceLedger(){
+ const list=document.querySelector("#provenance-ledger"),summary=document.querySelector("#ledger-summary");
+ list.replaceChildren();
+ activeManifest.components.forEach(item=>{
+  const verified=Boolean(item.sourceUrl&&item.version&&item.license&&/^[a-f0-9]{64}$/i.test(item.sha256||"")&&item.permissionStatus==="verified");
+  const row=document.createElement("div");row.className="item";
+  const left=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small"),state=document.createElement("span");
+  name.textContent=safeText(item.name||"Unnamed component");
+  detail.textContent=["Version: "+(item.version||"Not recorded"),"Source: "+(item.sourceUrl||"Not recorded"),"License: "+(item.license||"Not verified"),"SHA-256: "+(item.sha256||"Not supplied"),"Redistribution: "+(item.permissionStatus||"not verified")].join(" · ");
+  state.className="pending";state.textContent=verified?"EVIDENCE RECORDED":"UNVERIFIED";
+  left.append(name,document.createElement("br"),detail);row.append(left,state);list.append(row);
+ });
+ summary.textContent="Manifest version "+(activeManifest.manifestVersion||"unknown")+" · "+activeManifest.components.length+" component records. No component is enabled by this ledger.";
+}
+function setupLedgerEditor(){
+ const select=document.querySelector("#ledger-component");
+ select.replaceChildren();
+ activeManifest.components.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.name;select.append(option);});
+ function fill(){
+  const item=activeManifest.components.find(x=>x.id===select.value);if(!item)return;
+  document.querySelector("#ledger-version").value=item.version||"";
+  document.querySelector("#ledger-source").value=item.sourceUrl||"";
+  document.querySelector("#ledger-license").value=item.license||"";
+  document.querySelector("#ledger-sha").value=item.sha256||"";
+  document.querySelector("#ledger-permission").value=item.permissionStatus||"not_verified";
+ }
+ select.addEventListener("change",fill);fill();renderLedgerHistory();
+ document.querySelector("#save-ledger-draft").addEventListener("click",()=>{
+  const item=activeManifest.components.find(x=>x.id===select.value);if(!item)return;
+  const digest=document.querySelector("#ledger-sha").value.trim().toLowerCase();
+  if(digest&&!/^[a-f0-9]{64}$/.test(digest)){document.querySelector("#ledger-editor-status").textContent="SHA-256 must be exactly 64 hexadecimal characters.";return;}
+  const previous={version:item.version||"",sourceUrl:item.sourceUrl||"",license:item.license||"",sha256:item.sha256||"",permissionStatus:item.permissionStatus||"not_verified"};
+  const next={version:document.querySelector("#ledger-version").value.trim(),sourceUrl:document.querySelector("#ledger-source").value.trim(),license:document.querySelector("#ledger-license").value.trim(),sha256:digest,permissionStatus:document.querySelector("#ledger-permission").value};
+  if(next.sourceUrl&&!/^https:\/\//i.test(next.sourceUrl)){document.querySelector("#ledger-editor-status").textContent="Source URL must use HTTPS.";return;}
+  Object.assign(item,next);
+  if(item.status==="locked")item.status="locked";
+  activeManifest.updated=new Date().toISOString().slice(0,10);
+  const history=readLedgerHistory();history.unshift({at:new Date().toISOString(),component:item.name,changes:Object.keys(next).filter(k=>previous[k]!==next[k])});
+  try{localStorage.setItem("migo-ledger-history-v1",JSON.stringify(history.slice(0,50)));}catch(e){}
+  renderProvenanceLedger();renderLedgerHistory();
+  document.querySelector("#ledger-editor-status").textContent="Local draft saved. The component remains locked; export the manifest to publish these metadata changes.";
+ });
+ document.querySelector("#export-ledger").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(activeManifest,null,2)+"\n"],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="integrity-manifest.json";a.click();URL.revokeObjectURL(url);
+  document.querySelector("#ledger-editor-status").textContent="Manifest export prepared. Review the JSON before committing it to GitHub.";
+ });
+}
+function readLedgerHistory(){try{return JSON.parse(localStorage.getItem("migo-ledger-history-v1")||"[]");}catch(e){return [];}}
+function renderLedgerHistory(){
+ const box=document.querySelector("#ledger-history");box.replaceChildren();const entries=readLedgerHistory();
+ if(!entries.length){const row=document.createElement("div");row.className="item";row.textContent="No changes recorded in this browser.";box.append(row);return;}
+ entries.forEach(entry=>{const row=document.createElement("div");row.className="item";const left=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=entry.component;small.textContent=new Date(entry.at).toLocaleString()+" · Changed: "+(entry.changes||[]).join(", ");left.append(strong,document.createElement("br"),small);row.append(left);box.append(row);});
+}
+
 loadProvenanceLedger();
 const integrityButton=document.querySelector("#verify-integrity");
 integrityButton.addEventListener("click",async()=>{
