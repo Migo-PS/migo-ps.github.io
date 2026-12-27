@@ -17,8 +17,25 @@ const profiles = {
 "14.04":{ok:true,range:"14.04",method:"afunix chain"}
 };
 let selected = "13.52";
+function resolveProfile(version){
+ if(profiles[version])return profiles[version];
+ const match=/^(\d{1,2})\.(\d{2})$/.exec(version);
+ if(!match)return null;
+ const value=Number(match[1])*100+Number(match[2]);
+ const ranges=[
+  [700,852,"7.00–8.52","700 alert / lapse"],
+  [900,960,"9.00–9.60","900 alert / lapse"],
+  [1000,1102,"10.00–11.02","CSS chain"],
+  [1150,1202,"11.50–12.02","Lapse (AIO race)"],
+  [1250,1300,"12.50–13.00","Poops"],
+  [1302,1352,"13.02–13.52","afterglow (APM UAF)"]
+ ];
+ const found=ranges.find(([min,max])=>value>=min&&value<=max);
+ if(found)return {ok:true,range:found[2],method:found[3]};
+ return null;
+}
 function renderProfile(version){
- const profile=profiles[version];
+ const profile=resolveProfile(version);
  selected=version;
  buttons.forEach(button=>{
   const active=button.dataset.version===version;
@@ -45,6 +62,21 @@ try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&profiles[saved])sele
 note.textContent="Verify this number in Settings → System → System Information. MIGO cannot detect it automatically.";
 renderProfile(selected);
 launch.addEventListener("click",event=>{if(launch.getAttribute("aria-disabled")==="true")event.preventDefault();});
+const manualFirmware=document.querySelector("#manual-firmware");
+const checkFirmware=document.querySelector("#check-firmware");
+if(checkFirmware&&manualFirmware){
+ checkFirmware.addEventListener("click",()=>{
+  const version=manualFirmware.value.trim();
+  if(!/^\d{1,2}\.\d{2}$/.test(version)){
+   manualFirmware.setCustomValidity("Enter a version in the format 13.52.");
+   manualFirmware.reportValidity();
+   return;
+  }
+  manualFirmware.setCustomValidity("");
+  renderProfile(version);
+ });
+ manualFirmware.addEventListener("input",()=>manualFirmware.setCustomValidity(""));
+}
 const cacheButton=document.querySelector("#cache-site");
 const offlineStatus=document.querySelector("#offline-status");
 function showOfflineStatus(message,state="info"){
