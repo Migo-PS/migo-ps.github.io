@@ -55,6 +55,9 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="checker"><label for="ledger-permission">Redistribution permission status</label><select id="ledger-permission" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"><option value="not_verified">Not verified</option><option value="verified">Verified for this exact component and use</option><option value="not_applicable">Not applicable / first-party</option></select></div>
 <div class="checker"><label for="import-manifest">Import edited manifest JSON</label><input id="import-manifest" type="file" accept="application/json,.json" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
 <div class="checkrow"><button id="import-ledger">VALIDATE &amp; IMPORT</button><button class="primary" id="save-ledger-draft">SAVE LOCAL DRAFT</button><button id="export-ledger">EXPORT MANIFEST JSON</button></div>
+<div class="checker"><label for="compare-manifest">Compare current working manifest with another JSON version</label><input id="compare-manifest" type="file" accept="application/json,.json" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
+<div class="checkrow"><button id="compare-ledger">COMPARE VERSIONS</button></div>
+<div class="status" id="compare-result" aria-live="polite">Choose another manifest to compare it with the current working copy.</div>
 <div class="status" id="ledger-editor-status" aria-live="polite">No local edits saved yet.</div>
 <h3 style="margin-top:20px">Local change history</h3><div class="list" id="ledger-history"><div class="item"><small>No changes recorded in this browser.</small></div></div>
 <p class="fine">History is stored only in this browser on this device. Export the manifest to preserve edits elsewhere. This editor never unlocks executable components.</p></section>
@@ -139,6 +142,29 @@ function setupLedgerEditor(){
   document.querySelector("#ledger-permission").value=item.permissionStatus||"not_verified";
  }
  select.addEventListener("change",fill);fill();renderLedgerHistory();
+ document.querySelector("#compare-ledger").addEventListener("click",async()=>{
+  const file=document.querySelector("#compare-manifest").files[0],out=document.querySelector("#compare-result");
+  if(!file){out.textContent="Choose a second manifest JSON file.";return;}
+  try{
+   const other=validateImportedManifest(JSON.parse(await file.text()));
+   const fields=["name","version","sourceUrl","license","sha256","permissionStatus"];
+   const currentById=new Map(activeManifest.components.map(x=>[x.id,x]));
+   const otherById=new Map(other.components.map(x=>[x.id,x]));
+   const changes=[];
+   for(const [id,item] of currentById){
+    if(!otherById.has(id)){changes.push({kind:"REMOVED IN OTHER",id,details:"Component exists in current manifest only"});continue;}
+    const peer=otherById.get(id),diff=fields.filter(k=>(item[k]||"")!==(peer[k]||""));
+    if(diff.length)changes.push({kind:"CHANGED",id,details:diff.map(k=>k+": "+(item[k]||"—")+" → "+(peer[k]||"—")).join(" | ")});
+   }
+   for(const [id,item] of otherById){if(!currentById.has(id))changes.push({kind:"ADDED IN OTHER",id,details:item.name||id});}
+   const box=document.createElement("div");
+   const heading=document.createElement("strong");heading.textContent=changes.length+" difference(s) found";box.append(heading);
+   if(!changes.length){const p=document.createElement("p");p.textContent="The compared component metadata matches for the tracked fields.";box.append(p);}
+   changes.forEach(change=>{const row=document.createElement("div");row.className="item";const left=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small"),kind=document.createElement("span");name.textContent=change.id;detail.textContent=change.details;kind.className="pending";kind.textContent=change.kind;left.append(name,document.createElement("br"),detail);row.append(left,kind);box.append(row);});
+   out.replaceChildren(box);
+  }catch(e){out.textContent="Comparison failed: "+e.message;}
+ });
+
  document.querySelector("#import-ledger").addEventListener("click",async()=>{
   const file=document.querySelector("#import-manifest").files[0],out=document.querySelector("#ledger-editor-status");
   if(!file){out.textContent="Choose a JSON manifest file first.";return;}
