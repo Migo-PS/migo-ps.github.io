@@ -1,0 +1,57 @@
+{
+  "manifestVersion": "1.0.0",
+  "updated": "2026-12-27",
+  "policy": "Unknown provenance, license, redistribution permission, version, or digest must remain unverified. This registry does not authorize execution or redistribution.",
+  "components": [
+    {
+      "id": "migo-ui",
+      "name": "MIGO UI & firmware navigation",
+      "version": "project-current",
+      "sourceUrl": "https://github.com/Migo-PS/migo-ps.github.io",
+      "license": "First-party project; license record pending",
+      "sha256": "",
+      "permissionStatus": "not_applicable",
+      "status": "first_party"
+    },
+    {
+      "id": "offline-shell",
+      "name": "Offline shell cache",
+      "version": "project-current",
+      "sourceUrl": "https://github.com/Migo-PS/migo-ps.github.io",
+      "license": "First-party project; license record pending",
+      "sha256": "",
+      "permissionStatus": "not_applicable",
+      "status": "first_party"
+    },
+    {
+      "id": "exploit-runtime",
+      "name": "Exploit runtime",
+      "version": "",
+      "sourceUrl": "",
+      "license": "",
+      "sha256": "",
+      "permissionStatus": "not_verified",
+      "status": "locked"
+    },
+    {
+      "id": "goldhen-payload",
+      "name": "GoldHEN payload",
+      "version": "",
+      "sourceUrl": "",
+      "license": "",
+      "sha256": "",
+      "permissionStatus": "not_verified",
+      "status": "locked"
+    },
+    {
+      "id": "third-party-dependencies",
+      "name": "Third-party dependencies",
+      "version": "",
+      "sourceUrl": "",
+      "license": "",
+      "sha256": "",
+      "permissionStatus": "not_verified",
+      "status": "locked"
+    }
+  ]
+}
