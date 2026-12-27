@@ -58,6 +58,9 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="checker"><label for="compare-manifest">Compare current working manifest with another JSON version</label><input id="compare-manifest" type="file" accept="application/json,.json" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
 <div class="checkrow"><button id="compare-ledger">COMPARE VERSIONS</button></div>
 <div class="status" id="compare-result" aria-live="polite">Choose another manifest to compare it with the current working copy.</div>
+<div class="checker"><label for="restore-backup">Restore a MIGO backup JSON (manifest + local history)</label><input id="restore-backup" type="file" accept="application/json,.json" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
+<div class="checkrow"><button class="primary" id="export-backup">EXPORT FULL BACKUP</button><button id="restore-backup-button">VALIDATE &amp; RESTORE BACKUP</button></div>
+<div class="status" id="backup-status" aria-live="polite">Export a backup to move your manifest and change history to another device.</div>
 <div class="status" id="ledger-editor-status" aria-live="polite">No local edits saved yet.</div>
 <h3 style="margin-top:20px">Local change history</h3><div class="list" id="ledger-history"><div class="item"><small>No changes recorded in this browser.</small></div></div>
 <p class="fine">History is stored only in this browser on this device. Export the manifest to preserve edits elsewhere. This editor never unlocks executable components.</p></section>
@@ -213,7 +216,46 @@ function setupLedgerEditorAfterImport(){
  };
  select.dispatchEvent(new Event("change"));
 }
-function readLedgerHistory(){try{return JSON.parse(localStorage.getItem("migo-ledger-history-v1")||"[]");}catch(e){return [];}}
+
+function createMigoBackup(){
+ return {format:"migo-ledger-backup",backupVersion:1,createdAt:new Date().toISOString(),manifest:activeManifest,history:readLedgerHistory()};
+}
+function downloadJsonFile(filename,data){
+ const blob=new Blob([JSON.stringify(data,null,2)+"\\n"],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelector("#export-backup").addEventListener("click",()=>{
+ const out=document.querySelector("#backup-status");
+ if(!activeManifest||!Array.isArray(activeManifest.components)){out.textContent="Manifest is not loaded; backup was not created.";return;}
+ try{
+  const backup=createMigoBackup();
+  downloadJsonFile("migo-full-backup.json",backup);
+  out.textContent="Full backup exported: manifest and local change history are included. Keep this JSON file somewhere safe.";
+ }catch(e){out.textContent="Could not create the backup.";}
+});
+document.querySelector("#restore-backup-button").addEventListener("click",async()=>{
+ const file=document.querySelector("#restore-backup").files[0],out=document.querySelector("#backup-status");
+ if(!file){out.textContent="Choose a MIGO backup JSON file first.";return;}
+ if(file.size>2*1024*1024){out.textContent="Backup is too large (maximum 2 MB).";return;}
+ try{
+  const parsed=JSON.parse(await file.text());
+  if(!parsed||parsed.format!=="migo-ledger-backup"||parsed.backupVersion!==1)throw new Error("This is not a supported MIGO backup format.");
+  const restoredManifest=validateImportedManifest(parsed.manifest);
+  if(!Array.isArray(parsed.history)||parsed.history.length>200)throw new Error("Backup history must be an array with at most 200 entries.");
+  const restoredHistory=parsed.history.map(entry=>{
+   if(!entry||typeof entry!=="object"||typeof entry.component!=="string"||typeof entry.at!=="string"||!Array.isArray(entry.changes)||entry.changes.length>30||!entry.changes.every(x=>typeof x==="string"))throw new Error("Invalid history entry in backup.");
+   return {at:entry.at,component:entry.component.slice(0,120),changes:entry.changes.map(x=>x.slice(0,240))};
+  });
+  activeManifest=restoredManifest;
+  try{localStorage.setItem("migo-ledger-history-v1",JSON.stringify(restoredHistory));}
+  catch(e){throw new Error("Browser storage could not save the restored history. Free some browser storage and retry.");}
+  renderProvenanceLedger();setupLedgerEditorAfterImport();renderLedgerHistory();
+  document.querySelector("#ledger-editor-status").textContent="Backup restored as a local draft. All imported components remain LOCKED.";
+  out.textContent="Backup validated and restored successfully. Manifest and local change history are now loaded in this browser. Components remain LOCKED.";
+ }catch(e){out.textContent="Restore rejected: "+e.message;}
+});
+\nfunction readLedgerHistory(){try{return JSON.parse(localStorage.getItem("migo-ledger-history-v1")||"[]");}catch(e){return [];}}
 function renderLedgerHistory(){
  const box=document.querySelector("#ledger-history");box.replaceChildren();const entries=readLedgerHistory();
  if(!entries.length){const row=document.createElement("div");row.className="item";row.textContent="No changes recorded in this browser.";box.append(row);return;}
