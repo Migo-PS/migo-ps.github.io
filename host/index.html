@@ -21,7 +21,16 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="list" id="firmware-database" aria-live="polite"></div>
 <div class="status" id="firmware-database-summary">MIGO route register · Review date: 2026-12-27 · Exact version matching only.</div>
 <p class="fine">“Guide available” means a MIGO documentation page is mapped. “Guarded stop” and “Not supported” are explicit routing restrictions. Always verify console system software directly on the PS4.</p></section>
-<section class="panel"><div class="head"><h2>03 / Hardware &amp; runtime readiness</h2><span class="tag">MANUAL CHECK</span></div>
+<section class="panel"><div class="head"><h2>03 / Firmware Update Monitor</h2><span class="tag">SOURCE TRACKER</span></div>
+<p>Track the latest official PS4 system software notes and check the upstream GoldHEN release feed. A new release does not imply exploit support or console compatibility.</p>
+<div class="list">
+<div class="item"><div><strong>Latest PS4 system software</strong><br><small>Official Sony release notes · Version 14.05 · Checked 2026-12-27</small><br><a href="https://www.playstation.com/en-us/support/hardware/ps4/system-software-info/" target="_blank" rel="noopener">OPEN SONY OFFICIAL RELEASE NOTES</a></div><span class="pending">14.05</span></div>
+<div class="item"><div><strong>GoldHEN upstream releases</strong><br><small id="goldhen-monitor-detail">Press refresh to query the official GitHub release feed.</small><br><a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">OPEN UPSTREAM RELEASES</a></div><span class="pending" id="goldhen-monitor-version">NOT CHECKED</span></div>
+</div>
+<div class="checkrow"><button class="primary" id="refresh-upstream">REFRESH GOLDHEN RELEASE STATUS</button></div>
+<div class="status" id="update-monitor-status" aria-live="polite">Sony's official release-notes page currently lists PS4 version 14.05. GoldHEN status will be queried live when you press refresh.</div>
+<p class="fine">The Sony version is read from its official release-notes page. The GoldHEN check reads public GitHub release metadata only; it does not download or execute payloads. Firmware-to-exploit compatibility remains unverified here.</p></section>
+<section class="panel"><div class="head"><h2>04 / Hardware &amp; runtime readiness</h2><span class="tag">MANUAL CHECK</span></div>
 <p>Record the console model and run a basic browser-capability check. These checks do not detect jailbreak vulnerability or prove payload compatibility.</p>
 <div class="checker"><label for="console-model">PS4 model number (optional, e.g. CUH-7216B)</label><div class="checkrow"><input id="console-model" placeholder="CUH-xxxx" autocomplete="off"><button class="primary" id="run-readiness">RUN CHECK</button></div></div>
 <div class="list" id="readiness-results" aria-live="polite">
@@ -30,15 +39,15 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="item"><div><strong>Firmware guide match</strong><br><small>Use the firmware checker above first</small></div><span class="pending">WAITING</span></div>
 <div class="item"><div><strong>Exploit / GoldHEN payload</strong><br><small>Still locked pending file provenance and redistribution permission</small></div><span class="pending">LOCKED</span></div>
 </div><div class="status" id="readiness-summary">No exploit or payload is loaded by this check.</div><div class="checkrow"><button id="export-diagnostics">EXPORT DIAGNOSTICS REPORT</button></div><div class="status" id="diagnostics-detail">Run the check to build a local diagnostics report. The report contains browser capability results and manually entered values only.</div></section>
-<section class="panel"><div class="head"><h2>03 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><div class="checkrow"><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><button id="verify-offline">VERIFY OFFLINE SHELL</button></div><div class="status" id="cache-status">Offline cache has not been checked yet.</div><div class="status" id="offline-verify-status">Verify the cached shell after caching to confirm which interface files are available offline.</div></section>
-<section class="panel"><div class="head"><h2>04 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
+<section class="panel"><div class="head"><h2>05 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><div class="checkrow"><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><button id="verify-offline">VERIFY OFFLINE SHELL</button></div><div class="status" id="cache-status">Offline cache has not been checked yet.</div><div class="status" id="offline-verify-status">Verify the cached shell after caching to confirm which interface files are available offline.</div></section>
+<section class="panel"><div class="head"><h2>06 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
 <div class="item"><div><strong>MIGO UI &amp; firmware navigation</strong><br><small>First-party project files</small></div><span class="pending">READY</span></div>
 <div class="item"><div><strong>Offline shell cache</strong><br><small>First-party HTML, CSS and JavaScript only</small></div><span class="pending">READY</span></div>
 <div class="item"><div><strong>Exploit runtime</strong><br><small>Source and redistribution permission not yet verified</small></div><span class="pending">LOCKED</span></div>
 <div class="item"><div><strong>GoldHEN payload</strong><br><small>Payload-specific provenance and redistribution permission required</small></div><span class="pending">LOCKED</span></div>
 <div class="item"><div><strong>Third-party dependencies</strong><br><small>Individual license and integrity review required</small></div><span class="pending">LOCKED</span></div>
 </div></section>
-<section class="panel"><div class="head"><h2>05 / MIGO Integrity Manager</h2><span class="tag">SHA-256 CHECK</span></div>
+<section class="panel"><div class="head"><h2>07 / MIGO Integrity Manager</h2><span class="tag">SHA-256 CHECK</span></div>
 <p>Select a local component file and compare its SHA-256 digest with a trusted digest supplied by its verified publisher. A calculated digest alone does not prove a file is safe or authentic.</p>
 <div class="checker"><label for="integrity-component">Component</label><select id="integrity-component" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"><option value="Exploit runtime">Exploit runtime</option><option value="GoldHEN payload">GoldHEN payload</option><option value="Third-party dependency">Third-party dependency</option><option value="Other component">Other component</option></select></div>
 <div class="checker"><label for="integrity-file">Choose local file (not uploaded)</label><input id="integrity-file" type="file" style="width:100%;color:#b7c7dc;padding:10px 0"></div>
@@ -46,12 +55,12 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="checkrow"><button class="primary" id="verify-integrity">CALCULATE &amp; COMPARE</button></div>
 <div class="status" id="integrity-result" aria-live="polite">No file selected. Components remain locked until provenance, permission and compatibility are independently verified.</div>
 <p class="fine">The selected file is read locally in your browser; it is not sent to MIGO. Matching hashes confirm byte-for-byte equality with the supplied expected digest only. They do not grant redistribution rights or prove compatibility.</p></section>
-<section class="panel"><div class="head"><h2>06 / Component provenance ledger</h2><span class="tag">AUDIT REGISTER</span></div>
+<section class="panel"><div class="head"><h2>08 / Component provenance ledger</h2><span class="tag">AUDIT REGISTER</span></div>
 <p>Central record for component identity and verification evidence. Unknown fields are deliberately left unverified; this ledger does not activate or distribute executable files.</p>
 <div class="list" id="provenance-ledger" aria-live="polite"><div class="item"><div><strong>Loading component ledger…</strong><br><small>Reading local manifest</small></div><span class="pending">CHECKING</span></div></div>
 <div class="status" id="ledger-summary">The ledger is informational. A listed source or license must be checked against the exact component and version.</div>
 <p class="fine">A project-level license does not automatically cover every bundled binary, exploit, payload, dependency, modification or redistribution method. Hashes must come from a trusted publisher or independently verified release.</p></section>
-<section class="panel"><div class="head"><h2>07 / Ledger editor &amp; change history</h2><span class="tag">LOCAL DRAFT</span></div>
+<section class="panel"><div class="head"><h2>09 / Ledger editor &amp; change history</h2><span class="tag">LOCAL DRAFT</span></div>
 <p>Edit component metadata in this browser, save a local draft, then export the updated manifest. Changes are not written to GitHub automatically; publish the exported JSON through the repository after reviewing it.</p>
 <div class="checker"><label for="ledger-component">Select component</label><select id="ledger-component" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></select></div>
 <div class="checker"><label for="ledger-version">Version</label><input id="ledger-version" placeholder="Exact release/version" style="width:100%;background:#081326;color:#f3f7ff;border:1px solid #355271;border-radius:9px;padding:13px;font:inherit"></div>
@@ -70,11 +79,27 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="status" id="ledger-editor-status" aria-live="polite">No local edits saved yet.</div>
 <h3 style="margin-top:20px">Local change history</h3><div class="list" id="ledger-history"><div class="item"><small>No changes recorded in this browser.</small></div></div>
 <p class="fine">History is stored only in this browser on this device. Export the manifest to preserve edits elsewhere. This editor never unlocks executable components.</p></section>
-<section class="panel"><h2>08 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
+<section class="panel"><h2>10 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
 <footer>MIGO PS4 HOST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</footer>
 </main>
 <script>
-const guides=[["5.05","5xx.html"],["5.07","5xx.html"],["7.00","7xx-8xx.html"],["8.52","7xx-8xx.html"],["9.00","9xx.html"],["9.60","9xx.html"],["10.00","10xx-11xx.html"],["11.02","10xx-11xx.html"],["11.50","1150-1202.html"],["12.02","1150-1202.html"],["12.50","1250-1352.html"],["13.00","1250-1352.html"],["13.02","1250-1352.html"],["13.52","1250-1352.html"],["14.00","14xx.html"],["14.01","14xx.html?version=14.01"],["14.02","14xx.html"],["14.03","14xx.html?version=14.03"],["14.04","14xx.html"]];
+const guides=[["5.05","5xx.html"],["5.07","5xx.html"],["7.00","7xx-8xx.html"],["8.52","7xx-8xx.html"],["9.00","9xx.html"],["9.60","9xx.html"],["10.00","10xx-11xx.html"],["11.02","10xx-11xx.html"],["11.50","1150-1202.html"],["12.02","1150-1202.html"],["12.50","1250-1352.html"],["13.00","1250-1352.html"],["13.02","1250-1352.html"],["13.52","1250-1352.html"],["14.00","14xx.html"],["14.01","14xx.html?version=14.01"],["14.02","14xx.html"],["14.03","14xx.html?version=14.03"],["14.04","14xx.html"],["14.05","14xx.html"]];
+const refreshUpstream=document.querySelector("#refresh-upstream");
+refreshUpstream.addEventListener("click",async()=>{
+ const out=document.querySelector("#update-monitor-status"),version=document.querySelector("#goldhen-monitor-version"),detail=document.querySelector("#goldhen-monitor-detail");
+ refreshUpstream.disabled=true;version.textContent="CHECKING";out.textContent="Contacting the public GoldHEN GitHub release API…";
+ try{
+  const response=await fetch("https://api.github.com/repos/GoldHEN/GoldHEN/releases/latest",{headers:{Accept:"application/vnd.github+json"}});
+  if(!response.ok)throw new Error("GitHub API returned HTTP "+response.status);
+  const release=await response.json();
+  if(!release||!release.tag_name||!release.html_url)throw new Error("Release metadata was incomplete.");
+  version.textContent=release.tag_name;
+  detail.textContent="Published: "+(release.published_at?new Date(release.published_at).toLocaleString():"date unavailable")+" · "+(release.prerelease?"Pre-release":"Latest stable release");
+  const link=document.createElement("a");link.href=release.html_url;link.target="_blank";link.rel="noopener";link.textContent="VIEW THIS RELEASE";detail.append(document.createElement("br"),link);
+  out.textContent="Live release metadata received. This identifies the latest stable GitHub release only; it does not verify support for PS4 firmware 14.05 or any other firmware.";
+ }catch(error){version.textContent="UNAVAILABLE";detail.textContent="Could not retrieve live release metadata.";out.textContent="Live check failed: "+error.message+". Use the upstream releases link to check manually. No compatibility status was changed.";}
+ finally{refreshUpstream.disabled=false;}
+});
 const wrap=document.querySelector("#versions"),status=document.querySelector("#firmware-status"),input=document.querySelector("#fw-input");
 const firmwareRecords=[
  ["5.05","5xx.html","Guide available"],["5.07","5xx.html","Guide available"],
