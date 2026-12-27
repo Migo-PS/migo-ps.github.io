@@ -155,3 +155,13 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:42px 0 12px;pa
 .payload-note{margin-top:14px;padding:17px 18px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(30,72,110,.19)}
 .payload-note strong{display:block;margin-bottom:7px;color:var(--cyan);font-size:9px;letter-spacing:1.8px}
 @media(max-width:600px){.workflow-steps{grid-template-columns:1fr}.workflow-steps article{min-height:0}}
+
+/* Manual exact firmware lookup */
+.manual-check{margin:0 0 17px;padding:15px;border:1px solid rgba(70,229,255,.17);border-radius:11px;background:rgba(5,13,26,.42)}
+.manual-check label{display:block;margin-bottom:9px;color:#b9cce4;font-size:11px;font-weight:800}
+.manual-check-row{display:flex;gap:9px}
+.manual-check input{flex:1;min-width:0;padding:12px 13px;border:1px solid #344b6b;border-radius:8px;background:#080f1e;color:#f5f8ff;font:600 13px inherit}
+.manual-check input:focus{outline:2px solid rgba(70,229,255,.5);outline-offset:1px}
+.manual-check button{padding:0 15px;border:1px solid rgba(70,229,255,.5);border-radius:8px;background:rgba(23,112,148,.55);color:#effbff;font:850 9px inherit;letter-spacing:1px;cursor:pointer}
+.manual-check small{display:block;margin-top:8px;color:#8093b1;font-size:9px;line-height:1.6}
+@media(max-width:420px){.manual-check-row{flex-direction:column}.manual-check button{min-height:42px}}
