@@ -1,5 +1,5 @@
-const CACHE="migo-host-shell-v8";
-const FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/favicon.svg","./assets/migo-avatar.jpg","./assets/migo-banner.png"];
+const CACHE="migo-host-shell-v9";
+const FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/favicon.svg","./assets/migo-avatar.jpg","./assets/migo-banner.png","./firmware/","./firmware/index.html","./firmware/5xx.html","./firmware/7xx-8xx.html","./firmware/9xx.html","./firmware/10xx-11xx.html","./firmware/1150-1202.html","./firmware/1250-1352.html","./firmware/14xx.html"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
