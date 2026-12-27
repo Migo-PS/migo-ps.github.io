@@ -165,3 +165,11 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:42px 0 12px;pa
 .manual-check button{padding:0 15px;border:1px solid rgba(70,229,255,.5);border-radius:8px;background:rgba(23,112,148,.55);color:#effbff;font:850 9px inherit;letter-spacing:1px;cursor:pointer}
 .manual-check small{display:block;margin-top:8px;color:#8093b1;font-size:9px;line-height:1.6}
 @media(max-width:420px){.manual-check-row{flex-direction:column}.manual-check button{min-height:42px}}
+
+
+/* Firmware guide directory link */
+.firmware-library-cta{margin:-2px 0 17px;text-align:right}
+.firmware-library-cta a{display:inline-flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid rgba(70,229,255,.32);border-radius:8px;background:rgba(70,229,255,.06);color:#bcefff;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.firmware-library-cta a:hover{border-color:var(--cyan);background:rgba(70,229,255,.12)}
+.firmware-library-cta span{font-size:15px;color:var(--cyan)}
+@media(max-width:600px){.firmware-library-cta{text-align:center}.firmware-library-cta a{width:100%;justify-content:center}}
