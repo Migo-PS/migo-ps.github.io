@@ -27,7 +27,7 @@ function guidePath(version){
  if(value>=1000&&value<=1102)return "./firmware/10xx-11xx.html";
  if(value>=1150&&value<=1202)return "./firmware/1150-1202.html";
  if(value>=1250&&value<=1352)return "./firmware/1250-1352.html";
- if(value>=1400&&value<=1404)return "./firmware/14xx.html";
+ if(value>=1400&&value<=1404)return "./firmware/14xx.html?version="+encodeURIComponent(version);
  return null;
 }
 function openFirmwareGuide(version){const path=guidePath(version);if(path)location.href=path;}
