@@ -58,7 +58,7 @@ function renderProfile(version){
  try{localStorage.setItem(STORAGE_KEY,version);}catch(_){}
 }
 buttons.forEach(button=>button.addEventListener("click",()=>renderProfile(button.dataset.version)));
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&profiles[saved])selected=saved;}catch(_){}
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&resolveProfile(saved))selected=saved;}catch(_){}
 note.textContent="Verify this number in Settings → System → System Information. MIGO cannot detect it automatically.";
 renderProfile(selected);
 launch.addEventListener("click",event=>{if(launch.getAttribute("aria-disabled")==="true")event.preventDefault();});
