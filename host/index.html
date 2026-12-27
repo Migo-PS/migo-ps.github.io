@@ -117,7 +117,7 @@ const firmwareRecords=[
  ["13.02","1250-1352.html","Guide available"],["13.52","1250-1352.html","Guide available"],
  ["14.00","14xx.html","Guide available"],["14.01","14xx.html?version=14.01","Guarded stop"],
  ["14.02","14xx.html","Guide available"],["14.03","14xx.html?version=14.03","Not supported"],
- ["14.04","14xx.html","Guide available"]
+ ["14.04","14xx.html","Guide available"],["14.05","14xx.html","Guide available"]
 ];
 function renderFirmwareDatabase(query=""){
  const box=document.querySelector("#firmware-database");
@@ -150,7 +150,7 @@ function openCompatibleHost(){
  const version=String(input.value||"").trim();
  const parts=version.split(".").map(Number);
  const n=parts.length===2?parts[0]*100+parts[1]:NaN;
- if(!/^\\d{1,2}\\.\\d{2}$/.test(version)||!Number.isFinite(n)||n<900||n>1405||version==="14.01"||version==="14.03"){
+ if(!/^\d{1,2}\.\d{2}$/.test(version)||!Number.isFinite(n)||n<900||n>1405||version==="14.01"||version==="14.03"){
   bridgeStatus.textContent="No upstream bridge action: enter a supported exact version from 9.00 through 14.05. Guarded/unsupported MIGO entries remain blocked.";
   return;
  }
