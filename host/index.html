@@ -24,7 +24,7 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="item"><div><strong>Firmware guide match</strong><br><small>Use the firmware checker above first</small></div><span class="pending">WAITING</span></div>
 <div class="item"><div><strong>Exploit / GoldHEN payload</strong><br><small>Still locked pending file provenance and redistribution permission</small></div><span class="pending">LOCKED</span></div>
 </div><div class="status" id="readiness-summary">No exploit or payload is loaded by this check.</div><div class="checkrow"><button id="export-diagnostics">EXPORT DIAGNOSTICS REPORT</button></div><div class="status" id="diagnostics-detail">Run the check to build a local diagnostics report. The report contains browser capability results and manually entered values only.</div></section>
-<section class="panel"><div class="head"><h2>03 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><div class="status" id="cache-status">Offline cache has not been checked yet.</div></section>
+<section class="panel"><div class="head"><h2>03 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><div class="checkrow"><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><button id="verify-offline">VERIFY OFFLINE SHELL</button></div><div class="status" id="cache-status">Offline cache has not been checked yet.</div><div class="status" id="offline-verify-status">Verify the cached shell after caching to confirm which interface files are available offline.</div></section>
 <section class="panel"><div class="head"><h2>04 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
 <div class="item"><div><strong>MIGO UI &amp; firmware navigation</strong><br><small>First-party project files</small></div><span class="pending">READY</span></div>
 <div class="item"><div><strong>Offline shell cache</strong><br><small>First-party HTML, CSS and JavaScript only</small></div><span class="pending">READY</span></div>
@@ -324,4 +324,27 @@ navigator.serviceWorker.register("./sw.js").then(async registration=>{
 });
 }
 cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO host interface and offline worker cached. No exploit or payload files were downloaded."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
+const verifyOfflineButton=document.querySelector("#verify-offline");
+verifyOfflineButton.addEventListener("click",async()=>{
+ const out=document.querySelector("#offline-verify-status");
+ verifyOfflineButton.disabled=true;
+ try{
+  if(!("caches" in window)){out.textContent="Cache Storage is unavailable in this browser.";return;}
+  const exists=await caches.has(cacheName);
+  if(!exists){out.textContent="MIGO shell cache was not found. Connect online and use CACHE MIGO HOST SHELL first.";return;}
+  const cache=await caches.open(cacheName);
+  const keys=await cache.keys();
+  const cachedPaths=keys.map(request=>new URL(request.url).pathname);
+  const required=files.map(path=>new URL(path,location.href).pathname);
+  const present=required.filter(path=>cachedPaths.includes(path));
+  const missing=required.filter(path=>!cachedPaths.includes(path));
+  const controller=navigator.serviceWorker?.controller;
+  const summary=["Cached shell files: "+present.length+"/"+required.length,
+   "Service worker controlling this page: "+(controller?"Yes":"Not yet"),
+   "Missing: "+(missing.length?missing.join(", "):"None"),
+   "Exploit and GoldHEN files: not included or checked."].join(" · ");
+  out.textContent=summary+(missing.length?" · Cache the shell again while online.":" · Interface cache verification passed.");
+ }catch(e){out.textContent="Offline verification could not complete: "+e.message;}
+ finally{verifyOfflineButton.disabled=false;}
+});
 </script></body></html>
