@@ -408,7 +408,7 @@ integrityButton.addEventListener("click",async()=>{
  }catch(e){out.textContent="Could not calculate the digest for this file.";}
  finally{integrityButton.disabled=false;}
 });
-const cacheName="migo-host-shell-v2",files=["./","./index.html","./sw.js"];
+const cacheName="migo-host-shell-v3",files=["./","./index.html","./sw.js","./vendor/package-manifest.json","./vendor/README.md"];
 const cacheStatus=document.querySelector("#cache-status"),cacheButton=document.querySelector("#cache");
 if("serviceWorker" in navigator && location.protocol!=="file:"){
 navigator.serviceWorker.register("./sw.js").then(async registration=>{
