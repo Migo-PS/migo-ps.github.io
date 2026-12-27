@@ -31,3 +31,10 @@ The user supplied the upstream ZIP. All three files below were found and their G
 The binaries are verified as exact copies of the upstream ZIP, but are not yet committed to the public MIGO repository. The GitHub connector available here can write UTF-8 text files but does not support binary uploads. Also, the upstream README credits the GoldHEN team separately; the AGPL-3.0 repository license alone does not establish every binary/font's redistribution terms. Keep the runtime disabled until binary upload, notices and redistribution scope are resolved.
 
 See [package-manifest.json](./package-manifest.json) for the inspected upstream inventory and Git blob identifiers.
+
+
+## Isolated runtime staging (2026-12-27)
+
+A complete 27-file snapshot of the upstream `host/` tree from commit `e915ba6cf3de1d0d8a9713b8817471a61e7a8512` is staged under `host/runtime/`. The original relative paths are preserved so the runtime's local script, worker, font, payload, and GoldHEN references resolve within that directory. The MIGO host has a firmware-gated link to this isolated local entry point, while retaining the upstream fallback.
+
+The service worker cache was advanced to `migo-host-shell-v4` and the offline cache list now includes the MIGO shell plus all 27 runtime assets. This is static asset staging only: cache installation has not yet been verified in a user's browser, and runtime execution, firmware compatibility, GoldHEN loading, and offline exploit operation have not been tested on physical PS4 hardware. Do not describe the package as jailbreak-ready until those tests pass.
