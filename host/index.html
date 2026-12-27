@@ -40,7 +40,12 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="checkrow"><button class="primary" id="verify-integrity">CALCULATE &amp; COMPARE</button></div>
 <div class="status" id="integrity-result" aria-live="polite">No file selected. Components remain locked until provenance, permission and compatibility are independently verified.</div>
 <p class="fine">The selected file is read locally in your browser; it is not sent to MIGO. Matching hashes confirm byte-for-byte equality with the supplied expected digest only. They do not grant redistribution rights or prove compatibility.</p></section>
-<section class="panel"><h2>06 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
+<section class="panel"><div class="head"><h2>06 / Component provenance ledger</h2><span class="tag">AUDIT REGISTER</span></div>
+<p>Central record for component identity and verification evidence. Unknown fields are deliberately left unverified; this ledger does not activate or distribute executable files.</p>
+<div class="list" id="provenance-ledger" aria-live="polite"><div class="item"><div><strong>Loading component ledger…</strong><br><small>Reading local manifest</small></div><span class="pending">CHECKING</span></div></div>
+<div class="status" id="ledger-summary">The ledger is informational. A listed source or license must be checked against the exact component and version.</div>
+<p class="fine">A project-level license does not automatically cover every bundled binary, exploit, payload, dependency, modification or redistribution method. Hashes must come from a trusted publisher or independently verified release.</p></section>
+<section class="panel"><h2>07 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
 <footer>MIGO PS4 HOST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</footer>
 </main>
 <script>
@@ -65,6 +70,29 @@ document.querySelector("#run-readiness").addEventListener("click",()=>{
  readinessSummary.textContent="Readiness report completed. This is a browser and data-entry check only—not a jailbreak test. No exploit or payload was downloaded, executed or installed.";
 });
 
+async function loadProvenanceLedger(){
+ const list=document.querySelector("#provenance-ledger"),summary=document.querySelector("#ledger-summary");
+ try{
+  const response=await fetch("./integrity-manifest.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Manifest unavailable");
+  const manifest=await response.json();
+  const items=Array.isArray(manifest.components)?manifest.components:[];
+  list.innerHTML=items.map(item=>{
+   const verified=Boolean(item.sourceUrl&&item.version&&item.license&&item.sha256&&item.permissionStatus==="verified");
+   const label=verified?"EVIDENCE RECORDED":"UNVERIFIED";
+   const detail=[
+    "Version: "+(item.version||"Not recorded"),
+    "Source: "+(item.sourceUrl?"Recorded":"Not recorded"),
+    "License: "+(item.license||"Not verified"),
+    "SHA-256: "+(item.sha256||"Not supplied"),
+    "Redistribution: "+(item.permissionStatus||"not verified")
+   ].join(" · ");
+   return '<div class="item"><div><strong>'+String(item.name||"Unnamed component")+'</strong><br><small>'+detail+'</small></div><span class="pending">'+label+'</span></div>';
+  }).join("")||'<div class="item"><strong>No components registered</strong></div>';
+  summary.textContent="Manifest version "+(manifest.manifestVersion||"unknown")+" · "+items.length+" component records. No component is enabled by this ledger.";
+ }catch(e){list.innerHTML='<div class="item"><div><strong>Ledger unavailable</strong><br><small>Could not load integrity-manifest.json</small></div><span class="pending">ERROR</span></div>';summary.textContent="The integrity ledger could not be read. Existing component locks remain in place.";}
+}
+loadProvenanceLedger();
 const integrityButton=document.querySelector("#verify-integrity");
 integrityButton.addEventListener("click",async()=>{
  const file=document.querySelector("#integrity-file").files[0];
