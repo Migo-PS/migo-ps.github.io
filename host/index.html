@@ -16,13 +16,13 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <section class="hero"><div class="eyebrow">MIGO PROJECT / STANDALONE ARCHITECTURE</div><h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1><p>MIGO host shell with firmware navigation, offline interface caching, integrity checks, a firmware-gated upstream host bridge and a locally cached package catalog. Exploit and GoldHEN binaries are not mirrored locally yet.</p></section>
 <section class="panel"><div class="head"><h2>01 / Firmware selector</h2><span class="tag">REFERENCE ONLY</span></div><p>Select your installed system software version to open its MIGO compatibility guide. Always verify the exact version on your PS4.</p><div class="grid" id="versions"></div><div class="checker"><label for="fw-input">Or enter exact system software version</label><div class="checkrow"><input id="fw-input" inputmode="decimal" placeholder="Example: 13.52" autocomplete="off"><button class="primary" id="check-fw">CHECK VERSION</button></div></div><div class="status" id="firmware-status" aria-live="polite">Choose a version or enter it above. This checks guide routing only, not jailbreak success.</div></section>
 <section class="panel"><div class="head"><h2>02 / MIGO Host Bridge</h2><span class="tag">UPSTREAM MODULE</span></div>
-<p>MIGO now provides a direct, firmware-gated route to the maintained PS4 host project for firmware 9.00–14.05. This bridge opens the upstream host in a new tab; it does not copy third-party exploit or GoldHEN binaries into MIGO, and it is not an offline mirror.</p>
+<p>MIGO now contains an isolated local copy of the upstream host runtime and its listed assets. Use the local runtime button only after confirming the exact firmware and console model. The original upstream host remains available as a fallback.</p>
 <div class="status"><strong>Supported range declared by upstream:</strong> PS4 9.00–14.05 · GoldHEN v2.4b19 (9.00–14.04) and v2.4b19.3 (14.05). <strong>Important:</strong> upstream reports PS4 Pro 14.04 as currently unsupported. Exact model/firmware compatibility must be checked against the upstream project notes.</div>
-<div class="checkrow"><button class="primary" id="open-upstream-host">OPEN COMPATIBLE PS4 HOST</button><a href="https://github.com/X-F1REBALL-X/ps4-jb" target="_blank" rel="noopener">SOURCE &amp; LICENSE</a></div>
-<div class="status" id="bridge-status" aria-live="polite">Choose an exact firmware version above, then use the button. MIGO will only open the upstream host for versions in its declared range.</div>
-<p class="fine">Upstream project: X-F1REBALL-X/ps4-jb · AGPL-3.0 repository license. The repository includes third-party contributions and GoldHEN binaries whose separate redistribution rights are not established here, so MIGO links to the source instead of republishing those files. This bridge requires internet access and does not provide offline exploit files.</p></section>
+<div class="checkrow"><button class="primary" id="open-upstream-host">OPEN LOCAL MIGO RUNTIME</button><a href="https://x-f1reball-x.github.io/ps4-jb/" target="_blank" rel="noopener">UPSTREAM FALLBACK</a><a href="https://github.com/X-F1REBALL-X/ps4-jb" target="_blank" rel="noopener">SOURCE &amp; LICENSE</a></div>
+<div class="status" id="bridge-status" aria-live="polite">Choose an exact firmware version above, then open the isolated local runtime. It is staged locally but has not yet been validated on physical PS4 hardware.</div>
+<p class="fine">Upstream project: X-F1REBALL-X/ps4-jb · AGPL-3.0 repository license. MIGO keeps the upstream runtime isolated under /host/runtime/ and preserves attribution. The local copy is not a claim of tested firmware compatibility or successful GoldHEN execution.</p></section>
 <section class="panel"><div class="head"><h2>03 / Host Package &amp; Offline Catalog</h2><span class="tag">PACKAGE SOURCE</span></div>
-<p>MIGO now contains a local AGPL-3.0 source snapshot of the selected upstream host: host pages, JavaScript runtime, exploit stages and supporting source files. The snapshot is preserved under vendor/upstream with its license and attribution. It is a source archive for review and is not yet wired into the live MIGO runtime.</p>
+<p>MIGO now contains an isolated runtime snapshot under /host/runtime/, with the upstream host pages, JavaScript dependencies, payload, GoldHEN file, font and worker scripts kept at their expected relative paths. The original review snapshot remains under vendor/upstream.</p>
 <div class="list"><div class="item"><div><strong>Upstream host source archive</strong><br><small>X-F1REBALL-X/ps4-jb · AGPL-3.0 · inspected source commit e915ba6</small><br><a href="https://github.com/X-F1REBALL-X/ps4-jb/archive/refs/heads/master.zip" target="_blank" rel="noopener">DOWNLOAD UPSTREAM SOURCE ARCHIVE</a></div><span class="pending">SOURCE</span></div><div class="item"><div><strong>Package inventory &amp; provenance</strong><br><small>Exploit source, loader, payload and GoldHEN file records with upstream blob IDs.</small><br><a href="./vendor/package-manifest.json">OPEN LOCAL PACKAGE MANIFEST</a></div><span class="pending">LOCAL</span></div><div class="item"><div><strong>Mirrored upstream source tree</strong><br><small>Local copy of upstream host HTML and JavaScript source.</small><br><a href="./vendor/upstream/host/index.html">OPEN LOCAL UPSTREAM HOST SOURCE</a></div><span class="pending">SOURCE</span></div><div class="item"><div><strong>License and integration notes</strong><br><small>AGPL notice, contributor credits, file inventory and remaining binary requirements.</small><br><a href="./vendor/README.md">OPEN LOCAL NOTES</a></div><span class="pending">LOCAL</span></div></div>
 <div class="status"><strong>Integration status:</strong> Upstream source files are mirrored locally for review. The GoldHEN binary, PS4 payload binary and firmware font are NOT included. The copied source tree is not yet connected to the live MIGO host, and offline exploit/GoldHEN operation is NOT ready.</div>
 <p class="fine">The selected upstream repository declares support for PS4 9.00–14.05. This is not a MIGO hardware test. PS4 Pro 14.04 is explicitly listed as unsupported upstream. MIGO will not report a successful jailbreak or payload load unless tested on the console.</p></section>
@@ -50,7 +50,7 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <div class="item"><div><strong>Firmware guide match</strong><br><small>Use the firmware checker above first</small></div><span class="pending">WAITING</span></div>
 <div class="item"><div><strong>Exploit / GoldHEN payload</strong><br><small>Still locked pending file provenance and redistribution permission</small></div><span class="pending">LOCKED</span></div>
 </div><div class="status" id="readiness-summary">No exploit or payload is loaded by this check.</div><div class="checkrow"><button id="export-diagnostics">EXPORT DIAGNOSTICS REPORT</button></div><div class="status" id="diagnostics-detail">Run the check to build a local diagnostics report. The report contains browser capability results and manually entered values only.</div></section>
-<section class="panel"><div class="head"><h2>05 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><div class="checkrow"><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><button id="verify-offline">VERIFY OFFLINE SHELL</button></div><div class="status" id="cache-status">Offline cache has not been checked yet.</div><div class="status" id="offline-verify-status">Verify the cached shell after caching to confirm which interface files are available offline.</div></section>
+<section class="panel"><div class="head"><h2>05 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache the MIGO interface and the isolated local runtime package for offline availability. Offline caching does not prove that the runtime will execute successfully on a particular console or firmware.</p><div class="checkrow"><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><button id="verify-offline">VERIFY OFFLINE SHELL</button></div><div class="status" id="cache-status">Offline cache has not been checked yet.</div><div class="status" id="offline-verify-status">Verify the cached shell after caching to confirm which interface files are available offline.</div></section>
 <section class="panel"><div class="head"><h2>06 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
 <div class="item"><div><strong>MIGO UI &amp; firmware navigation</strong><br><small>First-party project files</small></div><span class="pending">READY</span></div>
 <div class="item"><div><strong>Offline shell cache</strong><br><small>First-party HTML, CSS and JavaScript only</small></div><span class="pending">READY</span></div>
@@ -162,9 +162,9 @@ function openCompatibleHost(){
  if(version==="14.04"&&/PRO/i.test(document.querySelector("#console-model").value)){
   bridgeStatus.textContent="Caution: upstream reports PS4 Pro on 14.04 as unsupported. Check the upstream notes before proceeding.";
  }
- const w=window.open("https://x-f1reball-x.github.io/ps4-jb/","_blank","noopener");
- if(w){bridgeStatus.textContent="Opened the upstream PS4 host in a new tab for firmware "+version+". This is an external host, not an offline MIGO module."; }
- else{bridgeStatus.textContent="The browser blocked the new tab. Allow pop-ups for MIGO and try again, or open the upstream host from SOURCE & LICENSE.";}
+ const w=window.open("./runtime/","_blank","noopener");
+ if(w){bridgeStatus.textContent="Opened the isolated local MIGO runtime for firmware "+version+". This staged copy has not yet been validated on physical PS4 hardware; use the upstream fallback if it does not load."; }
+ else{bridgeStatus.textContent="The browser blocked the new tab. Allow pop-ups for MIGO and try again, or use the UPSTREAM FALLBACK link.";}
 }
 bridgeButton.addEventListener("click",openCompatibleHost);
 
@@ -408,7 +408,7 @@ integrityButton.addEventListener("click",async()=>{
  }catch(e){out.textContent="Could not calculate the digest for this file.";}
  finally{integrityButton.disabled=false;}
 });
-const cacheName="migo-host-shell-v3",files=["./","./index.html","./sw.js","./vendor/package-manifest.json","./vendor/README.md"];
+const cacheName="migo-host-shell-v4",files=["./","./index.html","./sw.js","./vendor/package-manifest.json","./vendor/README.md","./runtime/index.html","./runtime/cache.appcache","./runtime/rpc_worker.js","./runtime/js/chain_afunix.js","./runtime/js/core.js","./runtime/js/int64.js","./runtime/js/jb.js","./runtime/js/mem.js","./runtime/js/ps4_offsets.js","./runtime/js/rpc_worker.js","./runtime/js/stages/01_fire_bh.js","./runtime/js/stages/02_hen_def.js","./runtime/src/kernel.js","./runtime/src/lapse.js","./runtime/src/main.js","./runtime/src/misc.js","./runtime/src/ps4/afterglow.js","./runtime/src/ps4/impl.js","./runtime/src/ps4/payload.bin","./runtime/src/thread.js","./runtime/src/userland.js","./runtime/src/worker.js","./runtime/1405/index.html","./runtime/1405/cache.appcache","./runtime/1405/f.ttf","./runtime/1405/goldhen.bin","./runtime/1405/rpc_worker.js"];
 const cacheStatus=document.querySelector("#cache-status"),cacheButton=document.querySelector("#cache");
 if("serviceWorker" in navigator && location.protocol!=="file:"){
 navigator.serviceWorker.register("./sw.js").then(async registration=>{
@@ -418,7 +418,7 @@ navigator.serviceWorker.register("./sw.js").then(async registration=>{
   cacheStatus.textContent="Service worker registration failed. Check that the site is opened over HTTPS.";
 });
 }
-cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO host interface and offline worker cached. No exploit or payload files were downloaded."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
+cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO interface and isolated runtime package cached. Runtime execution still requires console-side compatibility testing."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
 const verifyOfflineButton=document.querySelector("#verify-offline");
 verifyOfflineButton.addEventListener("click",async()=>{
  const out=document.querySelector("#offline-verify-status");
@@ -437,8 +437,8 @@ verifyOfflineButton.addEventListener("click",async()=>{
   const summary=["Cached shell files: "+present.length+"/"+required.length,
    "Service worker controlling this page: "+(controller?"Yes":"Not yet"),
    "Missing: "+(missing.length?missing.join(", "):"None"),
-   "Exploit and GoldHEN files: not included or checked."].join(" · ");
-  out.textContent=summary+(missing.length?" · Cache the shell again while online.":" · Interface cache verification passed.");
+   "Runtime assets: cached as static files; execution and firmware compatibility not tested."].join(" · ");
+  out.textContent=summary+(missing.length?" · Cache the complete package again while online.":" · MIGO interface and runtime asset cache verification passed.");
  }catch(e){out.textContent="Offline verification could not complete: "+e.message;}
  finally{verifyOfflineButton.disabled=false;}
 });
