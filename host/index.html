@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d1b">
+<title>MIGO Independent Host</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1b;--panel:#101b30;--line:#28415f;--cyan:#45e5ff;--muted:#9aacc7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#102c58,transparent 42%),var(--bg);color:#f3f7ff;font:15px system-ui,Arial,sans-serif}
+main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;gap:12px}.brand{font-weight:950;letter-spacing:3px}.brand b{color:var(--cyan)}.tag{font-size:10px;letter-spacing:1px;color:var(--cyan);border:1px solid var(--line);border-radius:30px;padding:8px 11px}
+.hero{padding:52px 0 28px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px;font-weight:800}h1{font-size:clamp(38px,8vw,68px);line-height:.98;margin:12px 0}h1 span{color:var(--cyan)}p{color:#b7c7dc;line-height:1.7}.panel{background:linear-gradient(145deg,#12213a,#0c1527);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h2{font-size:20px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin:18px 0}.version,button{border:1px solid #355271;background:#0a1426;color:#eaf5ff;border-radius:9px;padding:13px;font-weight:800;cursor:pointer}.version.active,button.primary{background:linear-gradient(110deg,#43dff5,#7090ff);color:#06101d;border-color:transparent}.status{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;color:#c8d8ed;line-height:1.6}.status strong{color:var(--cyan)}.list{display:grid;gap:10px;margin-top:16px}.item{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #243a55;padding:10px 0}.item small{color:var(--muted)}.pending{color:#ffc078;font-size:11px;letter-spacing:.6px}button{margin-top:12px}.fine{font-size:12px;color:var(--muted)}a{color:var(--cyan)}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:#8194b1;font-size:11px}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">MIGO <b>/ INDEPENDENT HOST</b></div><span class="tag">HOST CORE · PREVIEW</span></header>
+<section class="hero"><div class="eyebrow">MIGO PROJECT / STANDALONE ARCHITECTURE</div><h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1><p>This is the independent MIGO host shell. It provides firmware navigation, offline interface caching and component-integrity checks. Exploit and payload components remain disabled until their exact redistribution permissions and file provenance are verified.</p></section>
+<section class="panel"><div class="head"><h2>01 / Firmware selector</h2><span class="tag">REFERENCE ONLY</span></div><p>Select your installed system software version to open its MIGO compatibility guide. Always verify the exact version on your PS4.</p><div class="grid" id="versions"></div><div class="status" id="firmware-status" aria-live="polite">Choose a firmware version.</div></section>
+<section class="panel"><div class="head"><h2>02 / Offline readiness</h2><span class="tag">LOCAL SHELL</span></div><p>Cache this host interface for offline navigation. This does not include exploit code, GoldHEN payloads, or third-party binaries.</p><button class="primary" id="cache">CACHE MIGO HOST SHELL</button><div class="status" id="cache-status">Offline cache has not been checked yet.</div></section>
+<section class="panel"><div class="head"><h2>03 / Component registry</h2><span class="tag">PROVENANCE GATE</span></div><p>Every executable component must have a documented source, applicable license/permission, version and SHA-256 digest before it can be enabled.</p><div class="list">
+<div class="item"><div><strong>MIGO UI &amp; firmware navigation</strong><br><small>First-party project files</small></div><span class="pending">READY</span></div>
+<div class="item"><div><strong>Offline shell cache</strong><br><small>First-party HTML, CSS and JavaScript only</small></div><span class="pending">READY</span></div>
+<div class="item"><div><strong>Exploit runtime</strong><br><small>Source and redistribution permission not yet verified</small></div><span class="pending">LOCKED</span></div>
+<div class="item"><div><strong>GoldHEN payload</strong><br><small>Payload-specific provenance and redistribution permission required</small></div><span class="pending">LOCKED</span></div>
+<div class="item"><div><strong>Third-party dependencies</strong><br><small>Individual license and integrity review required</small></div><span class="pending">LOCKED</span></div>
+</div></section>
+<section class="panel"><h2>04 / Next integration gate</h2><p>When the email permission is recovered, record exactly which repository files, payload binaries, modifications, offline distribution and public hosting it covers. A general approval to use a project may not authorize republishing every bundled component.</p><p class="fine">This preview does not execute a jailbreak, install GoldHEN, or modify your console. Physical PS4 testing will be required before any future release is described as working.</p><p><a href="../">← Back to MIGO main site</a></p></section>
+<footer>MIGO PS4 HOST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH SONY</footer>
+</main>
+<script>
+const guides=[["5.05","5xx.html"],["5.07","5xx.html"],["7.00","7xx-8xx.html"],["8.52","7xx-8xx.html"],["9.00","9xx.html"],["9.60","9xx.html"],["10.00","10xx-11xx.html"],["11.02","10xx-11xx.html"],["11.50","1150-1202.html"],["12.02","1150-1202.html"],["12.50","1250-1352.html"],["13.00","1250-1352.html"],["13.02","1250-1352.html"],["13.52","1250-1352.html"],["14.00","14xx.html"],["14.01","14xx.html?version=14.01"],["14.02","14xx.html"],["14.03","14xx.html?version=14.03"],["14.04","14xx.html"]];
+const wrap=document.querySelector("#versions"),status=document.querySelector("#firmware-status");
+guides.forEach(([v,path])=>{const b=document.createElement("button");b.className="version";b.textContent=v;b.addEventListener("click",()=>{document.querySelectorAll(".version").forEach(x=>x.classList.remove("active"));b.classList.add("active");status.innerHTML="<strong>"+v+"</strong> selected. Opening the matching MIGO guide…";location.href="../firmware/"+path;});wrap.append(b);});
+const cacheName="migo-independent-shell-v1",files=["./","./index.html"];
+const cacheStatus=document.querySelector("#cache-status"),cacheButton=document.querySelector("#cache");
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+const worker='const C="migo-independent-shell-v1";const F=["./","./index.html"];self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(C).then(c=>c.put(e.request,copy));}return r;}).catch(()=>caches.match(e.request).then(r=>r||Response.error())))});';
+const blob=new Blob([worker],{type:"text/javascript"}),swUrl=URL.createObjectURL(blob);
+navigator.serviceWorker.register(swUrl).then(()=>{cacheStatus.textContent="Service worker registered. You can cache the shell.";}).catch(()=>{cacheStatus.textContent="Service worker registration failed in this browser.";});
+}
+cacheButton.addEventListener("click",async()=>{cacheButton.disabled=true;try{const c=await caches.open(cacheName);await c.addAll(files);cacheStatus.textContent="MIGO host shell cached successfully. No exploit or payload files were downloaded."; }catch(e){cacheStatus.textContent="Could not confirm cache. Open this page online and retry.";}finally{cacheButton.disabled=false;}});
+</script></body></html>
