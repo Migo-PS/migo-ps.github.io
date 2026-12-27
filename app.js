@@ -17,6 +17,20 @@ const profiles = {
 "14.04":{ok:true,range:"14.04",method:"afunix chain"}
 };
 let selected = "13.52";
+function guidePath(version){
+ const match=/^(\d{1,2})\.(\d{2})$/.exec(version);
+ if(!match)return null;
+ const value=Number(match[1])*100+Number(match[2]);
+ if(value===505||value===507)return "./firmware/5xx.html";
+ if(value>=700&&value<=852)return "./firmware/7xx-8xx.html";
+ if(value>=900&&value<=960)return "./firmware/9xx.html";
+ if(value>=1000&&value<=1102)return "./firmware/10xx-11xx.html";
+ if(value>=1150&&value<=1202)return "./firmware/1150-1202.html";
+ if(value>=1250&&value<=1352)return "./firmware/1250-1352.html";
+ if(value>=1400&&value<=1404)return "./firmware/14xx.html";
+ return null;
+}
+function openFirmwareGuide(version){const path=guidePath(version);if(path)location.href=path;}
 function resolveProfile(version){
  if(profiles[version])return profiles[version];
  const match=/^(\d{1,2})\.(\d{2})$/.exec(version);
@@ -48,16 +62,16 @@ function renderProfile(version){
  const description=document.createElement("span");
  if(profile && profile.ok){
   description.textContent="UPSTREAM LISTED · "+profile.range+" · "+profile.method+". Published compatibility information only; success is not guaranteed.";
-  compat.dataset.state="ok"; launch.href="https://patnawa.github.io/GoldhenPS4/g2all/";
+  compat.dataset.state="ok"; launch.href=guidePath(version)||"https://patnawa.github.io/GoldhenPS4/g2all/"; launch.innerHTML="VIEW FIRMWARE GUIDE <span>↗</span>";
   launch.setAttribute("aria-disabled","false"); launch.classList.remove("disabled"); launch.removeAttribute("tabindex");
  }else{
   description.textContent=profile?.special?"CAUTION · "+profile.method:"NOT SUPPORTED · "+(profile?.method||"No compatibility information is available.")+" Do not launch this route.";
-  compat.dataset.state="warning"; launch.href="#"; launch.setAttribute("aria-disabled","true"); launch.classList.add("disabled"); launch.setAttribute("tabindex","-1");
+  compat.dataset.state="warning"; launch.href="#"; launch.innerHTML="FIRMWARE GUIDE / NOT SUPPORTED <span>!</span>"; launch.setAttribute("aria-disabled","true"); launch.classList.add("disabled"); launch.setAttribute("tabindex","-1");
  }
  compat.append(heading,description);
  try{localStorage.setItem(STORAGE_KEY,version);}catch(_){}
 }
-buttons.forEach(button=>button.addEventListener("click",()=>renderProfile(button.dataset.version)));
+buttons.forEach(button=>button.addEventListener("click",()=>{renderProfile(button.dataset.version);openFirmwareGuide(button.dataset.version);}));
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved&&resolveProfile(saved))selected=saved;}catch(_){}
 note.textContent="Verify this number in Settings → System → System Information. MIGO cannot detect it automatically.";
 renderProfile(selected);
@@ -74,6 +88,7 @@ if(checkFirmware&&manualFirmware){
   }
   manualFirmware.setCustomValidity("");
   renderProfile(version);
+  openFirmwareGuide(version);
  });
  manualFirmware.addEventListener("input",()=>manualFirmware.setCustomValidity(""));
 }
