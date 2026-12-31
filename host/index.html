@@ -531,7 +531,7 @@ verifyOfflineButton.addEventListener("click",async()=>{
   document.querySelectorAll("#versions .version").forEach(el=>el.classList.remove("active"));
   const value=input.value.trim();
   status.replaceChildren();
-  if(!/^\\d{1,2}\\.\\d{2}$/.test(value)){
+  if(!/^\d{1,2}\.\d{2}$/.test(value)){
    status.textContent="Enter an exact version in the format 13.52.";
    return;
   }
@@ -556,7 +556,7 @@ verifyOfflineButton.addEventListener("click",async()=>{
   link.href="../firmware/"+route;
   link.textContent="OPEN MIGO FIRMWARE GUIDE →";
   status.append(heading,note,link);
- });
+  }
  button.addEventListener("click",runCheck);
  input.addEventListener("keydown",event=>{if(event.key==="Enter")runCheck();});
 })();
