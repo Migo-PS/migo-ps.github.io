@@ -507,4 +507,57 @@ verifyOfflineButton.addEventListener("click",async()=>{
  showPanel("home");
 })();
 
+
+</script>
+<script>
+/* Standalone firmware checker fallback: remains usable if another page script fails. */
+(()=>{
+ const button=document.getElementById("check-fw");
+ const input=document.getElementById("fw-input");
+ const status=document.getElementById("firmware-status");
+ if(!button||!input||!status)return;
+ const routes={
+  "5.05":"5xx.html","5.07":"5xx.html",
+  "7.00":"7xx-8xx.html","8.52":"7xx-8xx.html",
+  "9.00":"9xx.html","9.60":"9xx.html",
+  "10.00":"10xx-11xx.html","11.02":"10xx-11xx.html",
+  "11.50":"1150-1202.html","12.02":"1150-1202.html",
+  "12.50":"1250-1352.html","13.00":"1250-1352.html",
+  "13.02":"1250-1352.html","13.52":"1250-1352.html",
+  "14.00":"14xx.html","14.02":"14xx.html",
+  "14.04":"14xx.html","14.05":"14xx.html"
+ };
+ function runCheck(){
+  document.querySelectorAll("#versions .version").forEach(el=>el.classList.remove("active"));
+  const value=input.value.trim();
+  status.replaceChildren();
+  if(!/^\\d{1,2}\\.\\d{2}$/.test(value)){
+   status.textContent="Enter an exact version in the format 13.52.";
+   return;
+  }
+  if(value==="14.01"){
+   status.textContent="14.01 — GUARDED STOP. MIGO will not route this version through a generic guide.";
+   return;
+  }
+  if(value==="14.03"){
+   status.textContent="14.03 — NOT SUPPORTED. MIGO will not route this version to an exploit path.";
+   return;
+  }
+  const route=routes[value];
+  if(!route){
+   status.textContent=value+" — NO EXACT ROUTE IN THE MIGO GUIDE MAP. No compatibility is inferred.";
+   return;
+  }
+  const heading=document.createElement("strong");
+  heading.textContent=value+" — GUIDE MATCH.";
+  const note=document.createElement("p");
+  note.textContent="This opens the MIGO documentation group only. It does not confirm exploit or GoldHEN compatibility on your console.";
+  const link=document.createElement("a");
+  link.href="../firmware/"+route;
+  link.textContent="OPEN MIGO FIRMWARE GUIDE →";
+  status.append(heading,note,link);
+ });
+ button.addEventListener("click",runCheck);
+ input.addEventListener("keydown",event=>{if(event.key==="Enter")runCheck();});
+})();
 </script></body></html>
