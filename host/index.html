@@ -24,10 +24,10 @@ body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop
 <body><main>
 <section class="migo-original-banner" aria-label="MIGO PS4 HOST original artwork" style="margin:10px 0 28px"><img src="../assets/migo-banner.png" alt="MIGO PS4 HOST — original MIGO artwork with creator portrait" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:left center;border:1px solid #28415f;border-radius:16px;box-shadow:0 0 32px #45e5ff22"></section>
 
-<header class="top"><div class="brand">MIGO <b>/ INDEPENDENT HOST</b></div><div style="display:flex;align-items:center;gap:10px"><button class="menu-toggle" id="menu-open" aria-controls="migo-sidebar" aria-expanded="false">☰ MENU</button><span class="tag">HOST CORE · BRIDGE ENABLED</span></div></header>
-<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<header class="top"><div class="brand">MIGO <b>/ INDEPENDENT HOST</b></div><div style="display:flex;align-items:center;gap:10px"><button class="menu-toggle" id="menu-open" aria-controls="migo-sidebar" aria-expanded="false" onclick="document.body.classList.add('menu-open');this.setAttribute('aria-expanded','true')">☰ MENU</button><span class="tag">HOST CORE · BRIDGE ENABLED</span></div></header>
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="document.body.classList.remove('menu-open');document.getElementById('menu-open').setAttribute('aria-expanded','false')"></div>
 <aside class="sidebar" id="migo-sidebar" aria-label="MIGO sections">
- <div class="sidebar-head"><strong>MIGO MENU</strong><button class="sidebar-close" id="menu-close" aria-label="Close menu">✕</button></div>
+ <div class="sidebar-head"><strong>MIGO MENU</strong><button class="sidebar-close" id="menu-close" aria-label="Close menu" onclick="document.body.classList.remove('menu-open');document.getElementById('menu-open').setAttribute('aria-expanded','false')">✕</button></div>
  <nav>
  <button type="button" data-show-panel="home">⌂ HOME / JAILBREAK</button>
  
