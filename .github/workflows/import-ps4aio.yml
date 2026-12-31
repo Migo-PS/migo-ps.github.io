@@ -1,0 +1,47 @@
+name: Import PS4 AIO collection into MIGO
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: migo-aio-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout MIGO
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and verify approved archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 \
+            'https://github.com/Migo-PS/migo-ps.github.io/releases/download/files-v1/ps4aio-main.zip' \
+            -o /tmp/ps4aio-main.zip
+          echo '5537aad711e321139cd8e25f08ca4e8f4ab8a7cee83af323ee0dfbd8c60d694a  /tmp/ps4aio-main.zip' | sha256sum -c -
+      - name: Extract full collection without overwriting MIGO files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p host/collection
+          unzip -oq /tmp/ps4aio-main.zip -d host/collection
+          test -f host/collection/README.md
+          find host/collection -type f | sort > /tmp/imported-files.txt
+          echo "Imported $(wc -l < /tmp/imported-files.txt) files"
+      - name: Commit imported collection
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add host/collection
+          if git diff --cached --quiet; then
+            echo 'No collection changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Import complete PS4 AIO collection into MIGO'
+          git push origin HEAD:main
