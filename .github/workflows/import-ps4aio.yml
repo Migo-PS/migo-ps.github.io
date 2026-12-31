@@ -29,8 +29,8 @@ jobs:
           set -euo pipefail
           mkdir -p host/collection
           unzip -oq /tmp/ps4aio-main.zip -d host/collection
-          test -f host/collection/README.md
-          find host/collection -type f | sort > /tmp/imported-files.txt
+          test -f host/collection/ps4aio-main/README.md
+          find host/collection/ps4aio-main -type f | sort > /tmp/imported-files.txt
           echo "Imported $(wc -l < /tmp/imported-files.txt) files"
       - name: Commit imported collection
         shell: bash
