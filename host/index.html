@@ -15,6 +15,21 @@ main{max-width:940px;margin:auto;padding:24px 18px 60px}.top{display:flex;justif
 <header class="top"><div class="brand">MIGO <b>/ INDEPENDENT HOST</b></div><span class="tag">HOST CORE · BRIDGE ENABLED</span></header>
 <section class="hero"><div class="eyebrow">MIGO PROJECT / STANDALONE ARCHITECTURE</div><h1>YOUR CONSOLE.<br><span>YOUR HOST.</span></h1><p>MIGO host shell with firmware navigation, offline interface caching, integrity checks, a firmware-gated upstream host bridge and a locally staged runtime package and offline asset cache. Runtime execution is not yet validated on physical PS4 hardware.</p></section>
 <section class="panel"><div class="head"><h2>01 / Firmware selector</h2><span class="tag">REFERENCE ONLY</span></div><p>Select your installed system software version to open its MIGO compatibility guide. Always verify the exact version on your PS4.</p><div class="grid" id="versions"></div><div class="checker"><label for="fw-input">Or enter exact system software version</label><div class="checkrow"><input id="fw-input" inputmode="decimal" placeholder="Example: 13.52" autocomplete="off"><button class="primary" id="check-fw">CHECK VERSION</button></div></div><div class="status" id="firmware-status" aria-live="polite">Choose a version or enter it above. This checks guide routing only, not jailbreak success.</div></section>
+<section class="panel" id="ps4aio-catalog">
+<div class="head"><h2>02 / PS4 AIO Firmware Collection</h2><span class="tag">IMPORTED CATALOG</span></div>
+<p>The imported PS4 AIO collection is now linked from the MIGO home screen. Choose the matching firmware family to open its own selector. These are source-project routes, not MIGO compatibility certifications; review the exact firmware and project notes before using anything.</p>
+<div class="grid">
+<a class="version" href="./collection/ps4aio-main/505/index.html">5.05</a>
+<a class="version" href="./collection/ps4aio-main/672/index.html">6.72</a>
+<a class="version" href="./collection/ps4aio-main/700/version-selector.html">7.00–8.52</a>
+<a class="version" href="./collection/ps4aio-main/900/version-selector.html">9.00–9.60</a>
+<a class="version" href="./collection/ps4aio-main/css/version-selector.html">6.00–11.02</a>
+<a class="version" href="./collection/ps4aio-main/slopkit/version-selector.html">11.00–13.00</a>
+<a class="version" href="./collection/ps4aio-main/relapse/version-selector.html">13.02–13.52</a>
+</div>
+<div class="checkrow"><a href="./collection/ps4aio-main/index.html">OPEN FULL PS4 AIO COLLECTION</a><a href="./collection/ps4aio-main/README.md">READ COLLECTION NOTES</a></div>
+<div class="status"><strong>Important:</strong> this panel only connects navigation. It does not auto-run payloads, install GoldHEN, or prove firmware/model compatibility. The collection's README describes its supported ranges; executable components remain subject to source, license, and console-side verification.</div>
+</section>
 <section class="panel"><div class="head"><h2>02 / MIGO Host Bridge</h2><span class="tag">LOCAL RUNTIME</span></div>
 <p>MIGO now contains an isolated local copy of the upstream host runtime and its listed assets. Use the local runtime button only after confirming the exact firmware and console model. The original upstream host remains available as a fallback.</p>
 <div class="status"><strong>Supported range declared by upstream:</strong> PS4 9.00–14.05 · GoldHEN v2.4b19 (9.00–14.04) and v2.4b19.3 (14.05). <strong>Important:</strong> upstream reports PS4 Pro 14.04 as currently unsupported. Exact model/firmware compatibility must be checked against the upstream project notes.</div>
