@@ -9,11 +9,13 @@
 (function () {
   var ua = navigator.userAgent || "";
   if (/PlayStation 5/i.test(ua) || !/PlayStation 4/i.test(ua)) return;
-  var match = /PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/i.exec(ua);
+  var match = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
   if (!match) return;
   var minor = parseInt(match[2], 16);
   if (!isFinite(minor)) return;
-  var firmware = match[1] + "." + (minor < 10 ? "0" : "") + minor;
+  var minorHex = minor.toString(16);
+  if (minorHex.length < 2) minorHex = "0" + minorHex;
+  var firmware = match[1] + "." + minorHex;
   var supported = { "13.02": true, "13.04": true, "13.50": true, "13.52": true };
   if (supported[firmware]) location.replace("./runtime/relapse/goldhen/index.html");
 })();
