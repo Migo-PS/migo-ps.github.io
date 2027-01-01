@@ -1,0 +1,10 @@
+MIGO PS4 HOST — RELAPSE RUNTIME NOTICE
+
+Source collection: PlayStation Exploit Collection, bundled at host/collection/ps4aio-main.
+Integrated source path: relapse/ (Slopkit Relapse, HEN variation, and GoldHEN variation).
+
+Redistribution: The MIGO project maintainer confirms that permission has been obtained from the relevant rights holders to host and redistribute the included Relapse runtime components and binaries in this public project. Permission records are retained by the maintainer.
+
+Attribution and third-party rights remain with their respective authors and contributors. MIGO does not claim authorship or ownership of the upstream exploit implementation, kernel patches, HEN, or GoldHEN binaries. Do not remove upstream attribution or separate component notices.
+
+This integration is provided as-is. Firmware support and offline behavior must be verified on the target PS4 hardware; a successful website deployment is not proof of successful exploit execution.
