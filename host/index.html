@@ -64,7 +64,7 @@ body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop
 <section class="panel" id="migo-panel-bridge"><div class="head"><h2>02 / MIGO Host Bridge</h2><span class="tag">LOCAL RUNTIME</span></div>
 <p>MIGO now contains an isolated local copy of the upstream host runtime and its listed assets. Use the local runtime button only after confirming the exact firmware and console model. The original upstream host remains available as a fallback.</p>
 <div class="status"><strong>Supported range declared by upstream:</strong> PS4 9.00–14.05 · GoldHEN v2.4b19 (9.00–14.04) and v2.4b19.3 (14.05). <strong>Important:</strong> upstream reports PS4 Pro 14.04 as currently unsupported. Exact model/firmware compatibility must be checked against the upstream project notes.</div>
-<div class="checkrow"><button class="primary" id="open-upstream-host">RUN GOLDHEN</button><a href="https://x-f1reball-x.github.io/ps4-jb/" target="_blank" rel="noopener">UPSTREAM FALLBACK</a><a href="https://github.com/X-F1REBALL-X/ps4-jb" target="_blank" rel="noopener">SOURCE &amp; LICENSE</a></div>
+<div class="checkrow"><a class="primary" id="open-upstream-host" href="./runtime/" aria-label="Open local MIGO runtime">RUN GOLDHEN</a><a href="https://x-f1reball-x.github.io/ps4-jb/" target="_blank" rel="noopener">UPSTREAM FALLBACK</a><a href="https://github.com/X-F1REBALL-X/ps4-jb" target="_blank" rel="noopener">SOURCE &amp; LICENSE</a></div>
 <div class="status" id="bridge-status" aria-live="polite">Choose an exact firmware version above, then open the isolated local runtime. It is staged locally but has not yet been validated on physical PS4 hardware.</div>
 <p class="fine">Upstream project: X-F1REBALL-X/ps4-jb · AGPL-3.0 repository license. MIGO keeps the upstream runtime isolated under /host/runtime/ and preserves attribution. The local copy is not a claim of tested firmware compatibility or successful GoldHEN execution.</p></section>
 <section class="panel" id="migo-panel-package" hidden><div class="head"><h2>03 / Host Package &amp; Offline Catalog</h2><span class="tag">PACKAGE SOURCE</span></div>
@@ -197,23 +197,7 @@ function checkFirmware(raw){firmwareGuideMatched=false;const value=String(raw||"
 guides.forEach(([v])=>{const b=document.createElement("button");b.className="version";b.textContent=v;b.addEventListener("click",()=>{document.querySelectorAll(".version").forEach(x=>x.classList.remove("active"));b.classList.add("active");input.value=v;checkFirmware(v);});wrap.append(b);});
 
 const bridgeButton=document.querySelector("#open-upstream-host"),bridgeStatus=document.querySelector("#bridge-status");
-function openCompatibleHost(){
- const version=String(input.value||"").trim();
- const parts=version.split(".").map(Number);
- const n=parts.length===2?parts[0]*100+parts[1]:NaN;
- if(!/^\d{1,2}\.\d{2}$/.test(version)||!Number.isFinite(n)||n<900||n>1405||version==="14.01"||version==="14.03"){
-  bridgeStatus.textContent="No upstream bridge action: enter a supported exact version from 9.00 through 14.05. Guarded/unsupported MIGO entries remain blocked.";
-  return;
- }
- if(version==="14.04"&&/PRO/i.test(document.querySelector("#console-model").value)){
-  bridgeStatus.textContent="Caution: upstream reports PS4 Pro on 14.04 as unsupported. Check the upstream notes before proceeding.";
-  return;
- }
- bridgeStatus.textContent="Opening the local MIGO runtime…";
- // Same-tab navigation avoids mobile popup blockers and window.open/noopener ambiguity.
- window.location.assign("./runtime/");
-}
-bridgeButton.addEventListener("click",openCompatibleHost);
+// RUN GOLDHEN is a normal same-tab link so it works even if page scripts fail.
 
 document.querySelector("#check-fw").addEventListener("click",()=>{document.querySelectorAll(".version").forEach(x=>x.classList.remove("active"));checkFirmware(input.value);});input.addEventListener("keydown",e=>{if(e.key==="Enter")checkFirmware(input.value);});
 const readiness=document.querySelector("#readiness-results"),readinessSummary=document.querySelector("#readiness-summary");
