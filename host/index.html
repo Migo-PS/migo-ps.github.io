@@ -19,12 +19,29 @@ body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop
 .sidebar nav{display:grid;gap:7px}.sidebar nav button{margin:0;text-align:left;padding:12px;border-radius:9px;background:#101f36;border:1px solid #243b59;color:#dceaff;font-weight:750}.sidebar nav button:hover,.sidebar nav button[aria-current="page"]{border-color:var(--cyan);color:var(--cyan);background:#122b42}
 .panel[hidden]{display:none!important}
 @media(min-width:641px){main{padding-top:18px}.top{position:relative}}
+
+/* MIGO home landing refresh */
+.home-intro{padding:34px 8px 12px;text-align:center}
+.home-intro .eyebrow{display:inline-block;border:1px solid #28415f;border-radius:30px;padding:7px 12px;background:#0c1b30}
+.home-intro h1{font-size:clamp(32px,7vw,54px);letter-spacing:-1.5px;margin:16px 0 10px}
+.home-intro p{max-width:620px;margin:0 auto;color:#aebfd6}
+#migo-panel-home-firmware{border-color:#315477;background:linear-gradient(145deg,#142846,#0c1729);box-shadow:0 16px 42px #0004}
+#migo-panel-home-firmware .head h2,#migo-panel-bridge .head h2{font-size:18px}
+#migo-panel-home-firmware .grid{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+#migo-panel-home-firmware .version{min-height:46px}
+#migo-panel-bridge{border-color:#315477;background:linear-gradient(145deg,#10243c,#0b1628);box-shadow:0 16px 42px #0004}
+#migo-panel-bridge .checkrow{align-items:stretch}
+#migo-panel-bridge .checkrow a.primary{flex:1;min-height:54px;font-size:17px;letter-spacing:.5px}
+#migo-panel-bridge .checkrow>a:not(.primary){align-self:center;padding:10px 4px;font-size:12px}
+@media(max-width:640px){.home-intro{padding:26px 4px 8px}.home-intro h1{font-size:38px}#migo-panel-home-firmware,#migo-panel-bridge{padding:17px}#migo-panel-bridge .checkrow a.primary{flex-basis:100%}#migo-panel-bridge .checkrow>a:not(.primary){flex:1;text-align:center}}
+
 </style>
 </head>
 <body><main>
 <section class="migo-original-banner" aria-label="MIGO PS4 HOST original artwork" style="margin:10px 0 28px"><img src="../assets/migo-banner.png" alt="MIGO PS4 HOST — original MIGO artwork with creator portrait" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:left center;border:1px solid #28415f;border-radius:16px;box-shadow:0 0 32px #45e5ff22"></section>
 
 <header class="top"><div class="brand">MIGO <b>/ INDEPENDENT HOST</b></div><div style="display:flex;align-items:center;gap:10px"><button class="menu-toggle" id="menu-open" aria-controls="migo-sidebar" aria-expanded="false" onclick="document.body.classList.add('menu-open');this.setAttribute('aria-expanded','true')">☰ MENU</button><span class="tag">HOST CORE · BRIDGE ENABLED</span></div></header>
+<section class="home-intro" aria-label="MIGO home"><span class="eyebrow">PLAYSTATION 4 · JAILBREAK HOST</span><h1>WELCOME TO <span>MIGO</span></h1><p>Select your PS4 firmware, check the matching MIGO guide, then launch the local runtime when you are ready.</p></section>
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="document.body.classList.remove('menu-open');document.getElementById('menu-open').setAttribute('aria-expanded','false')"></div>
 <aside class="sidebar" id="migo-sidebar" aria-label="MIGO sections">
  <div class="sidebar-head"><strong>MIGO MENU</strong><button class="sidebar-close" id="menu-close" aria-label="Close menu" onclick="document.body.classList.remove('menu-open');document.getElementById('menu-open').setAttribute('aria-expanded','false')">✕</button></div>
@@ -45,7 +62,7 @@ body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop
  <button type="button" data-show-panel="migo-panel-next-gate">Next integration gate</button>
  </nav>
 </aside>
-<section class="panel" id="migo-panel-home-firmware"><div class="head"><h2>01 / Firmware selector</h2><span class="tag">REFERENCE ONLY</span></div><p>Select your installed system software version to open its MIGO compatibility guide. Always verify the exact version on your PS4.</p><div class="grid" id="versions"></div><div class="checker"><label for="fw-input">Or enter exact system software version</label><div class="checkrow"><input id="fw-input" inputmode="decimal" placeholder="Example: 13.52" autocomplete="off"><button class="primary" id="check-fw">CHECK VERSION</button></div></div><div class="status" id="firmware-status" aria-live="polite">Choose a version or enter it above. This checks guide routing only, not jailbreak success.</div></section>
+<section class="panel" id="migo-panel-home-firmware"><div class="head"><h2>FIRMWARE SELECTION</h2><span class="tag">GUIDE CHECK</span></div><p>Select your installed system software version to open its MIGO compatibility guide. Always verify the exact version on your PS4.</p><div class="grid" id="versions"></div><div class="checker"><label for="fw-input">Or enter exact system software version</label><div class="checkrow"><input id="fw-input" inputmode="decimal" placeholder="Example: 13.52" autocomplete="off"><button class="primary" id="check-fw">CHECK VERSION</button></div></div><div class="status" id="firmware-status" aria-live="polite">Choose a version or enter it above. This checks guide routing only, not jailbreak success.</div></section>
 <section class="panel" id="migo-panel-ps4aio" hidden>
 <div class="head"><h2>02 / PS4 AIO Firmware Collection</h2><span class="tag">IMPORTED CATALOG</span></div>
 <p>The imported PS4 AIO collection is now linked from the MIGO home screen. Choose the matching firmware family to open its own selector. These are source-project routes, not MIGO compatibility certifications; review the exact firmware and project notes before using anything.</p>
@@ -61,7 +78,7 @@ body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop
 <div class="checkrow"><a href="./collection/ps4aio-main/index.html">OPEN FULL PS4 AIO COLLECTION</a><a href="./collection/ps4aio-main/README.md">READ COLLECTION NOTES</a></div>
 <div class="status"><strong>Important:</strong> this panel only connects navigation. It does not auto-run payloads, install GoldHEN, or prove firmware/model compatibility. The collection's README describes its supported ranges; executable components remain subject to source, license, and console-side verification.</div>
 </section>
-<section class="panel" id="migo-panel-bridge"><div class="head"><h2>02 / MIGO Host Bridge</h2><span class="tag">LOCAL RUNTIME</span></div>
+<section class="panel" id="migo-panel-bridge"><div class="head"><h2>LAUNCH MIGO RUNTIME</h2><span class="tag">LOCAL RUNTIME</span></div>
 <p>MIGO now contains an isolated local copy of the upstream host runtime and its listed assets. Use the local runtime button only after confirming the exact firmware and console model. The original upstream host remains available as a fallback.</p>
 <div class="status"><strong>Supported range declared by upstream:</strong> PS4 9.00–14.05 · GoldHEN v2.4b19 (9.00–14.04) and v2.4b19.3 (14.05). <strong>Important:</strong> upstream reports PS4 Pro 14.04 as currently unsupported. Exact model/firmware compatibility must be checked against the upstream project notes.</div>
 <div class="checkrow"><a class="primary" id="open-upstream-host" href="./runtime/" aria-label="Open local MIGO runtime">RUN GOLDHEN</a><a href="https://x-f1reball-x.github.io/ps4-jb/" target="_blank" rel="noopener">UPSTREAM FALLBACK</a><a href="https://github.com/X-F1REBALL-X/ps4-jb" target="_blank" rel="noopener">SOURCE &amp; LICENSE</a></div>
