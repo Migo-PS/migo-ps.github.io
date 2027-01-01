@@ -549,20 +549,27 @@ detectBrowser();
     }
 
     /*
-     * Cache validation.
-     * Cache status is displayed, but it never redirects the page.
+     * Cache validation and GameHack-style automatic launch.
+     * First cache install waits for a browser reopen; an already-ready
+     * cache starts the supported firmware chain automatically.
      */
+    function launchAutomatically() {
+      if (!supported || !launchAllowed) return;
+      autoJbInput.checked = true;
+      startAutoJailbreak();
+    }
+
     var ac = window.applicationCache;
 
     if (!ac || !document.documentElement.hasAttribute("manifest")) {
       setCache("application cache unavailable");
-    } else if (!navigator.onLine) {
-      setCache("offline -- using cached resources", true);
-    } else if (ac.status === ac.IDLE) {
-      setCache("cached -- offline ready", true);
     } else if (ac.status === ac.UPDATEREADY) {
       try { ac.swapCache(); } catch (e) {}
-      setCache("update downloaded -- offline ready", true);
+      setCache("cache updated -- close and reopen browser to launch", true);
+      setState("Update ready. Close and reopen the browser to use the updated host.", "ok");
+    } else if (ac.status === ac.IDLE) {
+      setCache(navigator.onLine ? "cached -- offline ready" : "offline -- using cached resources", true);
+      launchAutomatically();
     } else {
       setCache("checking cache...");
 
@@ -572,25 +579,24 @@ detectBrowser();
 
       ac.addEventListener("progress", function (e) {
         if (e && e.total) {
-          setCache(
-            "caching " +
-            Math.round((e.loaded / e.total) * 100) +
-            "%"
-          );
+          setCache("caching " + Math.round((e.loaded / e.total) * 100) + "%");
         }
       }, false);
 
       ac.addEventListener("cached", function () {
-        setCache("cached for offline use disconnect to the internet first and rerun this page", true);
+        setCache("cache installed -- close and reopen browser to auto-launch", true);
+        setState("Offline cache installed. Close and reopen the browser to start automatically.", "ok");
       }, false);
 
       ac.addEventListener("updateready", function () {
         try { ac.swapCache(); } catch (e) {}
-        setCache("update downloaded -- offline ready", true);
+        setCache("cache updated -- close and reopen browser to launch", true);
+        setState("Update ready. Close and reopen the browser to use the updated host.", "ok");
       }, false);
 
       ac.addEventListener("noupdate", function () {
         setCache("cached -- offline ready", true);
+        launchAutomatically();
       }, false);
 
       ac.addEventListener("error", function () {
